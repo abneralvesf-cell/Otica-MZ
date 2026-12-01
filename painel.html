@@ -1564,9 +1564,19 @@
             }
 
             const botao = document.getElementById('btn-login');
+            if (botao.disabled) return;                                   // já está tentando entrar
+            const textoBotao = botao.innerHTML;
             botao.disabled = true;
-            const resultado = await conectarSupabase(email, senha);
-            botao.disabled = false;
+            botao.style.opacity = '0.7';
+            botao.textContent = 'Entrando…';
+            let resultado;
+            try {
+                resultado = await conectarSupabase(email, senha);
+            } finally {
+                botao.disabled = false;
+                botao.style.opacity = '';
+                botao.innerHTML = textoBotao;
+            }
 
             if (resultado === 'offline') return;                       // o aviso já foi mostrado
             if (resultado !== 'ok') {
@@ -3440,16 +3450,23 @@
         async function conectarSupabase(email, senha) {
             if (!sbConfigurado()) return 'offline';
             let r;
+            const ctrl = new AbortController();
+            const limite = setTimeout(() => ctrl.abort(), 15000);          // não deixa o botão travado para sempre
             try {
                 r = await fetch(SUPABASE.URL + '/auth/v1/token?grant_type=password', {
                     method: 'POST',
+                    signal: ctrl.signal,
                     headers: { apikey: SUPABASE.ANON_KEY, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: email, password: senha })
                 });
             } catch (e) {
                 console.error(e);
-                showToast('Banco online indisponível. Verifique sua internet e tente de novo.', 'danger');
+                showToast(e.name === 'AbortError'
+                    ? 'O banco online não respondeu em 15 segundos. Veja se o projeto do Supabase está pausado (Restore project) e tente de novo.'
+                    : 'Não foi possível falar com o banco online. Verifique a internet, desative bloqueadores de anúncio para este site e tente de novo.', 'danger');
                 return 'offline';
+            } finally {
+                clearTimeout(limite);
             }
             if (!r.ok) {
                 const corpo = await r.json().catch(() => ({}));
