@@ -503,8 +503,6 @@
         .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
         .grade-2 > .inteira { grid-column: 1 / -1; }
         .rodape-modal { display: flex; justify-content: flex-end; gap: 10px; position: sticky; bottom: -1.5rem; margin: 0.5rem -1.75rem -1.5rem; padding: 1rem 1.75rem; background: var(--bg-card); border-top: 1px solid var(--border); border-radius: 0 0 14px 14px; z-index: 2; }
-        #modalNovaVenda .modal { max-width: 860px; }
-        #modalNovaVenda form > div[style*="background"] { border-radius: 10px !important; }
 
         /* Receita em formato de tabela (OD/OE x esférico, cilíndrico, eixo, adição) */
         .receita-grade { display: grid; grid-template-columns: 56px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; background: #050a12; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
@@ -512,6 +510,99 @@
         .receita-grade .olho { font-weight: 800; color: var(--accent-cyan); }
         .receita-grade input { text-align: center; }
         .receita-grade .curto { display: none; }
+
+        /* ===== TELA DE NOVO PEDIDO ===== */
+        .pedido-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; }
+        .pedido-sec { padding: 1.25rem 1.5rem; }
+        .pedido-sec > h4 { display: flex; align-items: center; gap: 10px; font-size: 1rem; color: white; margin-bottom: 1rem; }
+        .pedido-sec > h4 small { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
+        .num-etapa { width: 26px; height: 26px; border-radius: 50%; background: rgba(0,242,254,.15); color: var(--accent-cyan); display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+        .busca-auto { position: relative; }
+        .busca-auto > i.ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+        .busca-auto input { padding-left: 38px !important; }
+        .sugestoes { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--bg-card); border: 1px solid var(--accent-cyan); border-radius: 10px; z-index: 40; max-height: 340px; overflow-y: auto; display: none; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+        .sugestoes.aberta { display: block; }
+        .sugestoes button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; background: none; border: none; border-bottom: 1px solid var(--border); color: var(--text-main); text-align: left; cursor: pointer; font-size: 0.88rem; }
+        .sugestoes button:last-child { border-bottom: none; }
+        .sugestoes button:hover { background: rgba(0,242,254,.08); }
+        .sugestoes small { color: var(--text-muted); display: block; font-size: 0.76rem; }
+        .sugestoes .vazio { padding: 12px 14px; color: var(--text-muted); font-size: 0.85rem; }
+        .tag-estoque { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid; }
+        .tag-estoque.ok { color: var(--success); border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.1); }
+        .tag-estoque.sem { color: var(--warning); border-color: rgba(245,158,11,.4); background: rgba(245,158,11,.1); }
+        .cli-escolhido { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid rgba(0,242,254,.35); border-radius: 10px; background: rgba(0,242,254,.05); }
+        .cli-escolhido .cli-row-avatar { width: 42px; height: 42px; }
+        .cli-escolhido .dados { flex: 1; min-width: 0; font-size: 0.85rem; color: var(--text-muted); }
+        .cli-escolhido .dados b { color: white; font-size: 0.98rem; display: block; }
+        .btn-link { background: none; border: none; color: var(--accent-cyan); cursor: pointer; font-weight: 600; font-size: 0.85rem; padding: 0; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-link:hover { text-decoration: underline; }
+        .cli-rapido { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr auto; gap: 10px; align-items: end; margin-top: 12px; padding: 12px; border: 1px dashed var(--campo-borda); border-radius: 10px; }
+        .cli-rapido .form-group { margin: 0; }
+        .tabela-itens td input, .tabela-itens td select { height: 36px !important; }
+        .tabela-itens td input[type=number] { width: 70px; min-width: 70px; padding: 0 6px !important; text-align: center; }
+        .tabela-itens td select { min-width: 150px; }
+        .tabela-itens .vazio-itens { text-align: center; color: var(--text-muted); padding: 1.5rem; }
+        .pedido-resumo { position: sticky; top: 1rem; padding: 1.25rem; }
+        .pedido-resumo h4 { color: white; font-size: 1rem; margin-bottom: 0.75rem; }
+        .resumo-linha { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; color: var(--text-muted); font-size: 0.9rem; }
+        .resumo-linha b { color: var(--text-main); }
+        .resumo-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px; }
+        .resumo-total span { color: var(--text-muted); font-size: 0.9rem; }
+        .resumo-total b { color: var(--success); font-size: 1.7rem; }
+        .btn-grande { width: 100%; height: 50px; font-size: 1rem; margin-top: 1rem; }
+        .aviso-resumo { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; line-height: 1.45; }
+        .os-FATURADO { color: var(--accent-cyan); background: rgba(0,242,254,.1); border-color: rgba(0,242,254,.35); }
+
+        /* ===== RECIBO / DETALHE DO PEDIDO ===== */
+        .recibo-layout { display: grid; grid-template-columns: minmax(0, 780px) minmax(280px, 340px); gap: 1.25rem; align-items: start; }
+        .recibo-papel { background: #fff; color: #111; border-radius: 10px; padding: 34px 38px; box-shadow: 0 12px 40px rgba(0,0,0,.45); font-size: 13px; line-height: 1.45; }
+        .recibo-papel * { font-family: Arial, Helvetica, sans-serif; }
+        .recibo-papel table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+        .recibo-papel th, .recibo-papel td { color: #111; background: #fff !important; border: none; border-bottom: 1px solid #e3e3e3; padding: 7px 8px; text-transform: none; letter-spacing: 0; font-size: 12.5px; text-align: left; }
+        .recibo-papel th { background: #f3f4f6 !important; font-weight: 700; color: #333; }
+        .recibo-papel .dir { text-align: right; }
+        .rc-cab { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 14px; gap: 10px; }
+        .rc-loja { font-size: 20px; font-weight: 800; }
+        .rc-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #555; }
+        .rc-num { text-align: right; font-size: 16px; font-weight: 800; } .rc-num small { font-size: 11px; font-weight: 400; color: #555; }
+        .rc-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; margin-bottom: 10px; }
+        .rc-declara { background: #f7f7f7; border-left: 3px solid #111; padding: 8px 12px; margin: 10px 0; }
+        .rc-totais { margin-left: auto; width: 260px; } .rc-totais div { display: flex; justify-content: space-between; padding: 2px 0; }
+        .rc-totais .forte { font-size: 16px; font-weight: 800; border-top: 1px solid #111; margin-top: 4px; padding-top: 4px; }
+        .rc-os { border: 1px solid #111; border-radius: 6px; padding: 10px 12px; margin-top: 14px; }
+        .rc-os h5 { font-size: 13px; margin-bottom: 6px; }
+        .rc-ass { display: flex; gap: 40px; margin-top: 44px; } .rc-ass div { flex: 1; border-top: 1px solid #111; padding-top: 4px; text-align: center; font-size: 11.5px; }
+        .rc-rodape { margin-top: 18px; font-size: 11px; color: #555; text-align: center; }
+        .recibo-lateral { padding: 1.25rem; position: sticky; top: 1rem; }
+        .recibo-lateral h4 { color: white; font-size: 1rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .recibo-lateral .acoes { display: grid; gap: 8px; margin-top: 1rem; }
+        .recibo-lateral .acoes .btn { width: 100%; }
+        .recibo-lateral .info { font-size: 0.85rem; color: var(--text-muted); display: grid; gap: 4px; margin-bottom: 0.75rem; }
+        .recibo-lateral .info b { color: var(--text-main); }
+
+        /* Impressão: só o recibo (o resto da tela some) */
+        @media print {
+            @page { margin: 12mm; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+            html, body { background: #fff !important; overflow: visible !important; }
+            #main-app > header, aside, .tab-content:not(#page-recibo), #page-recibo > .page-title, .recibo-lateral,
+            #toast-container, #menu-fundo, .modal-bg, #login-screen { display: none !important; }
+            .layout, main, .recibo-layout { display: block !important; padding: 0 !important; margin: 0 !important; background: #fff !important; min-height: 0 !important; }
+            #recibo { box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+        }
+        @media (max-width: 1100px) {
+            .pedido-layout, .recibo-layout { grid-template-columns: minmax(0, 1fr); }
+            .pedido-resumo, .recibo-lateral { position: static; }
+        }
+        @media (max-width: 900px) {
+            .cli-rapido { grid-template-columns: 1fr; }
+            .pedido-sec { padding: 1rem; }
+            .tabela-itens td, .tabela-itens th { padding: 8px 6px; }
+            .tabela-itens td select { min-width: 120px; }
+            .recibo-papel { padding: 20px 16px; }
+            .rc-grade { grid-template-columns: 1fr; }
+            .rc-totais { width: 100%; }
+        }
 
         /* Menu do celular */
         .btn-menu { display: none; background: none; border: 1px solid var(--border); color: var(--text-main); width: 40px; height: 40px; border-radius: var(--raio); align-items: center; justify-content: center; cursor: pointer; }
@@ -544,10 +635,6 @@
             .rodape-modal .btn { flex: 1; }
             .receita-grade { grid-template-columns: 40px repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px; }
             .receita-grade input { padding: 0 4px; font-size: 0.82rem; }
-            #modalNovaVenda div[style*="grid-template-columns: 2fr 1fr 120px"] { grid-template-columns: 1fr 1fr !important; }
-            #modalNovaVenda div[style*="grid-template-columns: 2fr 1fr 120px"] > :first-child { grid-column: 1 / -1; }
-            #modalNovaVenda div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
-            #modalNovaVenda div[style*="grid-column: span 2"] { grid-column: auto !important; }
             .receita-grade .longo { display: none; }
             .receita-grade .curto { display: inline; }
             .detail-box h4 { justify-content: flex-start; gap: 8px; }
@@ -648,7 +735,8 @@
                 <button id="nav-produtos" onclick="showMainTab('produtos', this)"><i class="fa-solid fa-cart-shopping"></i> Produtos</button>
                 <button id="nav-cadastros" onclick="showMainTab('cadastros', this)"><i class="fa-solid fa-address-book"></i> Cadastros</button>
                 <button id="nav-inventario" onclick="showMainTab('inventario', this)"><i class="fa-solid fa-boxes-stacked"></i> Inventário</button>
-                <button id="nav-vendas" onclick="showMainTab('vendas', this)"><i class="fa-solid fa-cart-shopping"></i> Vendas</button>
+                <button id="nav-pedido-novo" onclick="abrirTelaPedido()"><i class="fa-solid fa-cart-plus"></i> Novo pedido</button>
+                <button id="nav-vendas" onclick="showMainTab('vendas', this)"><i class="fa-solid fa-receipt"></i> Pedidos & OS</button>
                 <button id="nav-pedidos" onclick="showMainTab('pedidos', this); carregarPedidosSite(true)"><i class="fa-solid fa-bag-shopping"></i> Pedidos do site <span class="nav-badge" id="badge-pedidos"></span></button>
                 <button id="nav-relatorios" onclick="showMainTab('relatorios', this)"><i class="fa-solid fa-chart-line"></i> Relatórios</button>
             </aside>
@@ -982,10 +1070,10 @@
                 <!-- ================= PAGE 4: VENDAS & ORDENS DE SERVIÇO ================= -->
                 <div id="page-vendas" class="tab-content">
                     <div class="page-title">
-                        <span class="page-title-lg"><i class="fa-solid fa-glasses"></i> Vendas & Ordens de Serviço</span>
+                        <span class="page-title-lg"><i class="fa-solid fa-receipt"></i> Pedidos & Ordens de Serviço</span>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
                             <button class="btn btn-secondary" onclick="atualizarDoBanco(true)"><i class="fa-solid fa-rotate"></i> Atualizar</button>
-                            <button class="btn btn-cyan btn-rbac-add-venda" onclick="abrirModalNovaVenda()"><i class="fa-solid fa-cart-plus"></i> Nova Venda / Emitir OS</button>
+                            <button class="btn btn-cyan btn-rbac-add-venda" onclick="abrirTelaPedido()"><i class="fa-solid fa-cart-plus"></i> Novo pedido</button>
                         </div>
                     </div>
 
@@ -998,7 +1086,7 @@
 
                     <div class="table-container">
                         <h4>
-                            <span>Ordens de serviço <small id="os-contagem" style="color:var(--text-muted); font-weight:normal;"></small></span>
+                            <span>Pedidos <small id="os-contagem" style="color:var(--text-muted); font-weight:normal;"></small></span>
                             <span class="ped-filtros" id="os-filtros">
                                 <input type="search" class="os-busca" id="os_busca" placeholder="Buscar cliente, CPF ou nº da OS" oninput="osBusca = this.value; renderVendas()">
                                 <button data-f="ABERTAS" class="ativo">Em aberto</button>
@@ -1006,7 +1094,8 @@
                                 <button data-f="NO_LAB">No laboratório</button>
                                 <button data-f="PRONTO">Prontas</button>
                                 <button data-f="ATRASADAS">Atrasadas</button>
-                                <button data-f="ENTREGUE">Entregues</button>
+                                <button data-f="FATURADOS">Faturados na hora</button>
+                                <button data-f="ENTREGUE">OS entregues</button>
                                 <button data-f="CANCELADA">Canceladas</button>
                                 <button data-f="TODAS">Todas</button>
                             </span>
@@ -1014,7 +1103,7 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Nº OS</th>
+                                    <th>Nº</th>
                                     <th>Data</th>
                                     <th>Cliente</th>
                                     <th>Itens</th>
@@ -1027,6 +1116,106 @@
                             </thead>
                             <tbody id="tb-vendas"></tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- ================= NOVO PEDIDO (tela inteira, sem janela sobreposta) ================= -->
+                <div id="page-pedido" class="tab-content">
+                    <div class="page-title">
+                        <span class="page-title-lg"><i class="fa-solid fa-cart-plus"></i> Novo pedido</span>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-outline" onclick="descartarPedido()"><i class="fa-solid fa-xmark"></i> Descartar</button>
+                        </div>
+                    </div>
+                    <div class="pedido-layout">
+                        <div style="display:grid; grid-template-columns: minmax(0, 1fr); gap:1.25rem; min-width:0;">
+                            <section class="cli-card pedido-sec" style="margin:0;">
+                                <h4><span class="num-etapa">1</span> Cliente</h4>
+                                <div id="ped_cli_area"></div>
+                            </section>
+
+                            <section class="cli-card pedido-sec" style="margin:0;">
+                                <h4><span class="num-etapa">2</span> Produtos</h4>
+                                <div class="busca-auto">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="search" id="ped_prod_busca" placeholder="Buscar por descrição, grife, referência ou código de barras" autocomplete="off"
+                                           oninput="sugerirProdutos()" onfocus="sugerirProdutos()" onkeydown="if(event.key==='Enter'){event.preventDefault(); adicionarPrimeiraSugestao();}">
+                                    <div class="sugestoes" id="ped_prod_sugestoes"></div>
+                                </div>
+                                <div style="overflow-x:auto; margin-top: 12px;">
+                                    <table class="tabela-itens">
+                                        <thead><tr><th>Produto</th><th>Entrega</th><th>Qtd</th><th>Unitário</th><th>Subtotal</th><th></th></tr></thead>
+                                        <tbody id="ped_itens"></tbody>
+                                    </table>
+                                </div>
+                                <small class="form-ajuda"><b>Imediata:</b> o cliente leva agora e o item sai do estoque. <b>Futura:</b> vai para uma Ordem de Serviço (laboratório ou encomenda) e sai do estoque na entrega.</small>
+                            </section>
+
+                            <section class="cli-card pedido-sec" id="ped_sec_os" style="margin:0;" hidden>
+                                <h4><span class="num-etapa">3</span> Ordem de serviço <small>para os itens de entrega futura</small></h4>
+                                <div class="grade-2">
+                                    <div class="form-group">
+                                        <label>Tipo de visão</label>
+                                        <select id="ped_grau_tipo"><option value="LONGE">Longe</option><option value="PERTO">Perto</option><option value="MULTIFOCAL">Multifocal</option></select>
+                                    </div>
+                                    <div class="form-group"><label>Optometrista / profissional</label><input type="text" id="ped_grau_prof" placeholder="Nome de quem fez a receita"></div>
+                                </div>
+                                <div class="receita-grade" style="margin-bottom: 1rem;">
+                                    <span></span><span class="cab"><span class="longo">Esférico</span><span class="curto">Esf</span></span><span class="cab"><span class="longo">Cilíndrico</span><span class="curto">Cil</span></span><span class="cab">Eixo</span><span class="cab"><span class="longo">Adição</span><span class="curto">Add</span></span>
+                                    <span class="olho">OD</span>
+                                    <input type="text" id="ped_od_sph" placeholder="+0.00" inputmode="decimal" aria-label="OD esférico">
+                                    <input type="text" id="ped_od_cyl" placeholder="-0.00" inputmode="decimal" aria-label="OD cilíndrico">
+                                    <input type="text" id="ped_od_axis" placeholder="0°" inputmode="numeric" aria-label="OD eixo">
+                                    <input type="text" id="ped_add" placeholder="+0.00" inputmode="decimal" aria-label="Adição">
+                                    <span class="olho">OE</span>
+                                    <input type="text" id="ped_oe_sph" placeholder="+0.00" inputmode="decimal" aria-label="OE esférico">
+                                    <input type="text" id="ped_oe_cyl" placeholder="-0.00" inputmode="decimal" aria-label="OE cilíndrico">
+                                    <input type="text" id="ped_oe_axis" placeholder="0°" inputmode="numeric" aria-label="OE eixo">
+                                    <span style="font-size:0.72rem; color:var(--text-muted); text-align:center;">mesma adição</span>
+                                </div>
+                                <div class="grade-2">
+                                    <div class="form-group"><label>Laboratório</label><input type="text" id="ped_os_lab" list="dl_laboratorios" maxlength="80" placeholder="Nome do laboratório"><datalist id="dl_laboratorios"></datalist></div>
+                                    <div class="form-group"><label>Previsão de entrega <span class="obrig">*</span></label><input type="date" id="ped_os_previsao"></div>
+                                    <div class="form-group inteira" style="margin-bottom:0;"><label>Observação da OS</label><input type="text" id="ped_os_obs" maxlength="300" placeholder="Ex.: antirreflexo, ajustar plaquetas"></div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="cli-card pedido-resumo" style="margin:0;">
+                            <h4>Resumo do pedido</h4>
+                            <div class="resumo-linha"><span>Entrega imediata</span><b id="ped_res_imediata">R$ 0,00</b></div>
+                            <div class="resumo-linha"><span>Entrega futura (OS)</span><b id="ped_res_futura">R$ 0,00</b></div>
+                            <div class="resumo-linha"><span>Subtotal</span><b id="ped_res_subtotal">R$ 0,00</b></div>
+                            <div class="form-group" style="margin: 10px 0 0;"><label>Desconto (R$)</label><input type="number" id="ped_desconto" min="0" step="0.01" placeholder="0,00" oninput="renderResumoPedido()"></div>
+                            <div class="form-group" style="margin: 10px 0 0;">
+                                <label>Forma de pagamento</label>
+                                <select id="ped_forma_pagto">
+                                    <option value="PIX">Pix</option>
+                                    <option value="CARTAO_CREDITO">Cartão de crédito</option>
+                                    <option value="CARTAO_DEBITO">Cartão de débito</option>
+                                    <option value="DINHEIRO">Dinheiro</option>
+                                    <option value="CARNE_OTICA">Carnê / crediário da ótica</option>
+                                </select>
+                            </div>
+                            <div class="resumo-total"><span>Total</span><b id="ped_res_total">R$ 0,00</b></div>
+                            <button class="btn btn-cyan btn-grande" id="ped_finalizar" onclick="finalizarPedido()"><i class="fa-solid fa-check-circle"></i> Finalizar pedido</button>
+                            <small class="aviso-resumo" id="ped_res_aviso">Escolha o cliente e adicione os produtos.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= RECIBO / DETALHE DO PEDIDO ================= -->
+                <div id="page-recibo" class="tab-content">
+                    <div class="page-title">
+                        <span class="page-title-lg"><i class="fa-solid fa-receipt"></i> <span id="rec_titulo">Pedido</span></span>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-outline" onclick="showMainTab('vendas', document.getElementById('nav-vendas'))"><i class="fa-solid fa-chevron-left"></i> Pedidos & OS</button>
+                            <button class="btn btn-cyan btn-rbac-add-venda" onclick="abrirTelaPedido(true)"><i class="fa-solid fa-cart-plus"></i> Novo pedido</button>
+                        </div>
+                    </div>
+                    <div class="recibo-layout">
+                        <div id="recibo" class="recibo-papel"></div>
+                        <div class="cli-card recibo-lateral" id="rec_lateral" style="margin:0;"></div>
                     </div>
                 </div>
 
@@ -1317,184 +1506,6 @@
         </div>
     </div>
 
-    <!-- MODAL NOVA VENDA / EMISSÃO DE OS -->
-    <div class="modal-bg" id="modalNovaVenda">
-        <div class="modal" style="max-width: 780px;">
-            <h3><i class="fa-solid fa-file-invoice-dollar"></i> Emitir Nova Venda & Ordem de Serviço (OS)</h3>
-            <form onsubmit="finalizarVenda(event)">
-                <!-- ETAPA 1: CLIENTE -->
-                <div style="background: rgba(0, 242, 254, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; text-align: left;">
-                    <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 0.6rem;"><i class="fa-solid fa-user"></i> 1. Identificação do Cliente</h4>
-                    <div class="form-group">
-                        <label>Buscar / Identificar Cliente (Digite o Nome ou CPF):</label>
-                        <input type="text" id="venda_cliente_search" list="venda_clientes_datalist" placeholder="Digite o Nome ou CPF do cliente..." oninput="atualizarDadosClienteNovaVenda()" required autocomplete="off">
-                        <datalist id="venda_clientes_datalist"></datalist>
-                        <input type="hidden" id="venda_cliente_id">
-                    </div>
-                    <div id="venda_cliente_info" style="font-size: 0.8rem; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
-                        <div>🪪 CPF: <span id="venda_cli_cpf" style="color: white;">-</span></div>
-                        <div>📞 Telefone: <span id="venda_cli_tel" style="color: white;">-</span></div>
-                        <div style="grid-column: span 2;">📍 Endereço: <span id="venda_cli_endereco" style="color: white;">-</span></div>
-                    </div>
-                </div>
-
-                <!-- ETAPA 2: PRESCRICAO OPTICA / RECEITA DE GRAU -->
-                <div style="background: rgba(0, 242, 254, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; text-align: left;">
-                    <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 0.6rem;"><i class="fa-solid fa-eye"></i> 2. Receita de Grau (Prescrição Óptica)</h4>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
-                        <div class="form-group">
-                            <label>Tipo de Visão:</label>
-                            <select id="venda_grau_tipo">
-                                <option value="LONGE">Longe</option>
-                                <option value="PERTO">Perto</option>
-                                <option value="MULTIFOCAL">Multifocal</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Optometrista / Profissional:</label>
-                            <input type="text" id="venda_grau_prof" value="Dr. Roberto" placeholder="Nome do optometrista">
-                        </div>
-                    </div>
-
-                    <div class="receita-grade">
-                        <span></span><span class="cab"><span class="longo">Esférico</span><span class="curto">Esf</span></span><span class="cab"><span class="longo">Cilíndrico</span><span class="curto">Cil</span></span><span class="cab">Eixo</span><span class="cab"><span class="longo">Adição</span><span class="curto">Add</span></span>
-                        <span class="olho">OD</span>
-                        <input type="text" id="venda_od_sph" placeholder="+0.00" inputmode="decimal" aria-label="OD esférico">
-                        <input type="text" id="venda_od_cyl" placeholder="-0.00" inputmode="decimal" aria-label="OD cilíndrico">
-                        <input type="text" id="venda_od_axis" placeholder="0°" inputmode="numeric" aria-label="OD eixo">
-                        <input type="text" id="venda_add" placeholder="+0.00" inputmode="decimal" aria-label="Adição">
-                        <span class="olho">OE</span>
-                        <input type="text" id="venda_oe_sph" placeholder="+0.00" inputmode="decimal" aria-label="OE esférico">
-                        <input type="text" id="venda_oe_cyl" placeholder="-0.00" inputmode="decimal" aria-label="OE cilíndrico">
-                        <input type="text" id="venda_oe_axis" placeholder="0°" inputmode="numeric" aria-label="OE eixo">
-                        <span style="font-size:0.72rem; color:var(--text-muted); text-align:center;">mesma adição</span>
-                    </div>
-                </div>
-
-                <!-- ETAPA 3: ITENS / PRODUTOS VENDIDOS -->
-                <div style="background: rgba(0, 242, 254, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; text-align: left;">
-                    <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 0.6rem;"><i class="fa-solid fa-glasses"></i> 3. Produtos Vendidos</h4>
-                    <div style="display: grid; grid-template-columns: 2fr 1fr 120px; gap: 10px; align-items: end; margin-bottom: 10px;">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Selecionar Produto do Estoque:</label>
-                            <select id="venda_item_prod_select">
-                                <option value="">-- Selecione o Produto --</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Quantidade:</label>
-                            <input type="number" id="venda_item_qtd" value="1" min="1">
-                        </div>
-                        <button type="button" class="btn btn-cyan" onclick="adicionarItemVendaTemp()"><i class="fa-solid fa-plus"></i> Adicionar</button>
-                    </div>
-
-                    <table style="font-size: 0.8rem; margin-top: 8px;">
-                        <thead>
-                            <tr>
-                                <th>Produto</th>
-                                <th>Preço Unit.</th>
-                                <th>Qtd</th>
-                                <th>Subtotal</th>
-                                <th>Remover</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tb-venda-itens-temp">
-                            <tr><td colspan="5" style="text-align:center; color: var(--text-muted);">Nenhum produto adicionado à venda.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- ETAPA 4: ORDEM DE SERVIÇO / LABORATÓRIO -->
-                <div style="background: rgba(0, 242, 254, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; text-align: left;">
-                    <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 0.6rem;"><i class="fa-solid fa-clock-rotate-left"></i> 4. Ordem de Serviço</h4>
-                    <div class="os-grid">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Situação inicial:</label>
-                            <select id="venda_os_status" onchange="document.getElementById('venda_os_lab_campos').style.display = this.value === 'ENTREGUE' ? 'none' : ''">
-                                <option value="AGUARDANDO_LAB">Vai para o laboratório</option>
-                                <option value="ENTREGUE">Entregue na hora (sem laboratório)</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Observação da OS (opcional):</label>
-                            <input type="text" id="venda_os_obs" maxlength="300" placeholder="Ex.: lente antirreflexo, ajustar plaquetas">
-                        </div>
-                    </div>
-                    <div class="os-grid" id="venda_os_lab_campos" style="margin-top:10px;">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Laboratório:</label>
-                            <input type="text" id="venda_os_lab" list="dl_laboratorios" maxlength="80" placeholder="Nome do laboratório">
-                            <datalist id="dl_laboratorios"></datalist>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Previsão de entrega:</label>
-                            <input type="date" id="venda_os_previsao" style="color-scheme: dark;">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ETAPA 5: PAGAMENTO E TOTAL -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; background: #050a12; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
-                    <div class="form-group" style="margin-bottom:0; text-align: left;">
-                        <label>Forma de Pagamento:</label>
-                        <select id="venda_forma_pagto" required>
-                            <option value="CARTAO_CREDITO">Cartão de Crédito</option>
-                            <option value="PIX">Pix / Transferência</option>
-                            <option value="DINHEIRO">Dinheiro em Espécie</option>
-                            <option value="CARNE_OTICA">Carnê / Crediário Ótica</option>
-                        </select>
-                    </div>
-                    <div style="text-align: right;">
-                        <span style="font-size: 0.8rem; color: var(--text-muted);">Valor Total do Pedido:</span>
-                        <h2 id="venda_total_display" style="color: var(--success); font-size: 1.8rem; margin: 0;">R$ 0,00</h2>
-                    </div>
-                </div>
-
-                <div class="rodape-modal">
-                    <button type="button" class="btn btn-secondary" onclick="fecharModais()">Cancelar</button>
-                    <button type="submit" class="btn btn-cyan"><i class="fa-solid fa-check-circle"></i> Finalizar venda e emitir OS</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL DETALHES DA OS -->
-    <div class="modal-bg" id="modalDetalhesVenda">
-        <div class="modal" style="max-width: 640px; text-align: left;">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 1rem; gap:10px; flex-wrap:wrap;">
-                <h3 style="margin:0;"><i class="fa-solid fa-receipt"></i> Ordem de Serviço <span id="det_venda_id" style="color:var(--accent-cyan);">#0</span></h3>
-                <span class="os-status" id="det_venda_status">-</span>
-            </div>
-            <div class="os-grid" style="font-size:0.85rem; margin-bottom: 1rem;">
-                <div>📅 <strong>Emissão:</strong> <span id="det_venda_data">-</span></div>
-                <div>💳 <strong>Pagamento:</strong> <span id="det_venda_pagto">-</span></div>
-                <div style="grid-column: 1 / -1;">👤 <strong>Cliente:</strong> <span id="det_venda_cliente">-</span></div>
-                <div>🔬 <strong>Laboratório:</strong> <span id="det_os_lab">-</span></div>
-                <div>⏰ <strong>Previsão:</strong> <span id="det_os_previsao">-</span></div>
-                <div style="grid-column: 1 / -1;">📝 <strong>Observação:</strong> <span id="det_os_obs">-</span></div>
-                <div style="grid-column: 1 / -1;">🧑‍💼 <strong>Vendedor:</strong> <span id="det_os_vendedor">-</span></div>
-            </div>
-
-            <div style="background:#050a12; padding:0.75rem; border-radius:6px; border:1px solid var(--border); margin-bottom: 1rem;">
-                <h5 style="color:var(--accent-cyan); font-size:0.82rem; margin-bottom:6px;"><i class="fa-solid fa-eye"></i> Receita:</h5>
-                <div id="det_venda_grau" style="font-size:0.8rem; color:var(--text-main);"></div>
-            </div>
-
-            <table style="font-size:0.8rem; margin-bottom:0.75rem;">
-                <thead><tr><th>Produto</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th></tr></thead>
-                <tbody id="det_venda_itens_tb"></tbody>
-            </table>
-            <div style="text-align:right; font-size:1.1rem; color:var(--success); font-weight:bold; margin-bottom: 1rem;">
-                Total: <span id="det_venda_total">R$ 0,00</span>
-            </div>
-
-            <h5 style="color:white; font-size:0.85rem; margin-bottom:6px;">Andamento</h5>
-            <ul class="os-linha-tempo" id="det_os_historico" style="margin-bottom: 1rem;"></ul>
-
-            <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;" id="det_os_acoes"></div>
-        </div>
-    </div>
-
     <script>
         // ================= ÍCONES SVG EMBUTIDOS =================
         // Converte <i class="fa-solid fa-NOME"> em SVG desenhado no próprio código.
@@ -1710,7 +1721,6 @@
         const salvarFornecedoresBD = () => salvarLocal(CHAVE_BD_FORNECEDORES, fornecedores);
         const salvarVendasBD = () => salvarLocal(CHAVE_BD_VENDAS, vendas);
 
-        let vendaItensTemporarios = [];
         let clienteSelecionadoId = 1476;
         let exclusaoPendente = { tipo: '', id: null };
 
@@ -1845,6 +1855,7 @@
             const navRelatorios = document.getElementById('nav-relatorios');
             const navPedidos = document.getElementById('nav-pedidos');
             navPedidos.classList.toggle('rbac-hidden', cargo === 'OPTOMETRISTA');
+            document.getElementById('nav-pedido-novo').classList.toggle('rbac-hidden', cargo === 'OPTOMETRISTA');
 
             const btnSubFunc = document.getElementById('subtab-btn-funcionarios');
             const btnSubForn = document.getElementById('subtab-btn-fornecedores');
@@ -2384,16 +2395,23 @@
                 </tr>`).join('');
         }
 
-        // ================= MÓDULO DE VENDAS & ORDENS DE SERVIÇO (OS) =================
-        // Etapas: AGUARDANDO_LAB -> NO_LAB -> PRONTO -> ENTREGUE  (ou CANCELADA)
-        const OS_ETAPAS = { AGUARDANDO_LAB: 'Aguardando lab', NO_LAB: 'No laboratório', PRONTO: 'Pronto p/ retirada', ENTREGUE: 'Entregue', CANCELADA: 'Cancelada' };
+        // ================= MÓDULO DE PEDIDOS, ORDENS DE SERVIÇO (OS) E RECIBO =================
+        // Cada item do pedido tem entrega IMEDIATA (sai do estoque agora) ou FUTURA (vai para a OS
+        // e sai do estoque quando a OS é entregue). Pedido só com itens imediatos = "Faturado".
+        // Etapas da OS: AGUARDANDO_LAB -> NO_LAB -> PRONTO -> ENTREGUE  (ou CANCELADA)
+        const OS_ETAPAS = { AGUARDANDO_LAB: 'Aguardando lab', NO_LAB: 'No laboratório', PRONTO: 'Pronto p/ retirada', ENTREGUE: 'Entregue', CANCELADA: 'Cancelado', FATURADO: 'Faturado' };
         const OS_PROXIMA = { AGUARDANDO_LAB: 'NO_LAB', NO_LAB: 'PRONTO', PRONTO: 'ENTREGUE' };
         const OS_BOTAO = { AGUARDANDO_LAB: ['fa-truck', 'Enviar ao lab'], NO_LAB: ['fa-box', 'Marcar pronto'], PRONTO: ['fa-handshake', 'Entregar'] };
         const OS_ABERTAS = ['AGUARDANDO_LAB', 'NO_LAB', 'PRONTO'];
+        const FORMAS_PAGTO = { PIX: 'Pix', CARTAO_CREDITO: 'Cartão de crédito', CARTAO_DEBITO: 'Cartão de débito', DINHEIRO: 'Dinheiro', CARNE_OTICA: 'Carnê / crediário da ótica' };
         let osFiltro = 'ABERTAS', osBusca = '';
 
-        const osAtrasada = v => ['AGUARDANDO_LAB', 'NO_LAB'].includes(v.osStatus) && v.previsao && v.previsao < isoLocal(new Date());
+        const temOS = v => (v.itens || []).some(i => i.entrega === 'FUTURA') || (!(v.itens || []).some(i => i.entrega) && v.osStatus !== 'ENTREGUE');
+        const situacaoPedido = v => v.osStatus === 'CANCELADA' ? 'CANCELADA' : (temOS(v) ? v.osStatus : 'FATURADO');
+        const osAtrasada = v => temOS(v) && ['AGUARDANDO_LAB', 'NO_LAB'].includes(v.osStatus) && v.previsao && v.previsao < isoLocal(new Date());
         const dataHoraBR = iso => iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+        const subtotalItens = itens => (itens || []).reduce((a, i) => a + Number(i.venda || 0) * Number(i.qtd || 0), 0);
+        const podeMudarOS = () => usuarioLogado && ['ADMINISTRADOR', 'VENDEDOR'].includes(usuarioLogado.cargo);
 
         document.getElementById('os-filtros').addEventListener('click', e => {
             const b = e.target.closest('button'); if (!b) return;
@@ -2402,368 +2420,411 @@
             renderVendas();
         });
 
+        // ---------- LISTA DE PEDIDOS & OS ----------
         function renderVendas() {
             const tbVendas = document.getElementById('tb-vendas');
             if (!tbVendas) return;
 
             const mes = isoLocal(new Date()).slice(0, 7);
-            const validas = vendas.filter(v => v.osStatus !== 'CANCELADA');
-            document.getElementById('kpi-os-abertas').textContent = vendas.filter(v => OS_ABERTAS.includes(v.osStatus)).length;
-            document.getElementById('kpi-os-prontas').textContent = vendas.filter(v => v.osStatus === 'PRONTO').length;
+            document.getElementById('kpi-os-abertas').textContent = vendas.filter(v => temOS(v) && OS_ABERTAS.includes(v.osStatus)).length;
+            document.getElementById('kpi-os-prontas').textContent = vendas.filter(v => temOS(v) && v.osStatus === 'PRONTO').length;
             document.getElementById('kpi-os-atrasadas').textContent = vendas.filter(osAtrasada).length;
-            document.getElementById('kpi-faturamento').textContent = brl(validas.filter(v => brParaIso(v.data).slice(0, 7) === mes).reduce((a, v) => a + Number(v.valorTotal || 0), 0));
+            document.getElementById('kpi-faturamento').textContent = brl(vendas.filter(v => v.osStatus !== 'CANCELADA' && brParaIso(v.data).slice(0, 7) === mes).reduce((a, v) => a + Number(v.valorTotal || 0), 0));
 
             const termo = normTxt(osBusca), termoDig = osBusca.replace(/\D/g, '');
             const lista = vendas.filter(v => {
-                if (osFiltro === 'ABERTAS' && !OS_ABERTAS.includes(v.osStatus)) return false;
+                const sit = situacaoPedido(v);
+                if (osFiltro === 'ABERTAS' && !OS_ABERTAS.includes(sit)) return false;
                 if (osFiltro === 'ATRASADAS' && !osAtrasada(v)) return false;
-                if (!['ABERTAS', 'ATRASADAS', 'TODAS'].includes(osFiltro) && v.osStatus !== osFiltro) return false;
+                if (osFiltro === 'FATURADOS' && sit !== 'FATURADO') return false;
+                if (!['ABERTAS', 'ATRASADAS', 'FATURADOS', 'TODAS'].includes(osFiltro) && sit !== osFiltro) return false;
                 if (termo && !normTxt(v.clienteNome).includes(termo) && String(v.id) !== termoDig
                     && !(termoDig.length >= 3 && String(v.clienteCpf || '').replace(/\D/g, '').includes(termoDig))) return false;
                 return true;
             }).sort((a, b) => {
-                // em aberto: previsão mais próxima primeiro; demais: mais recentes primeiro
-                if (OS_ABERTAS.includes(a.osStatus) && OS_ABERTAS.includes(b.osStatus)) return String(a.previsao || '9999').localeCompare(String(b.previsao || '9999'));
+                if (OS_ABERTAS.includes(situacaoPedido(a)) && OS_ABERTAS.includes(situacaoPedido(b))) return String(a.previsao || '9999').localeCompare(String(b.previsao || '9999'));
                 return Number(b.id) - Number(a.id);
             });
             document.getElementById('os-contagem').textContent = `· ${lista.length} de ${vendas.length}`;
 
             if (lista.length === 0) {
-                tbVendas.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:1.2rem;">${vendas.length ? 'Nenhuma OS nesta situação.' : 'Nenhuma venda emitida até o momento.'}</td></tr>`;
+                tbVendas.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:1.2rem;">${vendas.length ? 'Nenhum pedido nesta situação.' : 'Nenhum pedido ainda. Clique em "Novo pedido".'}</td></tr>`;
                 return;
             }
 
-            const podeMudar = usuarioLogado && ['ADMINISTRADOR', 'VENDEDOR'].includes(usuarioLogado.cargo);
             tbVendas.innerHTML = lista.map(v => {
-                const id = Number(v.id) || 0;
-                const resumoItens = (v.itens || []).map(i => `${Number(i.qtd) || 0}x ${escHtml(i.nome)}`).join('<br>');
-                const atrasada = osAtrasada(v);
-                const prox = OS_PROXIMA[v.osStatus];
+                const id = Number(v.id) || 0, sit = situacaoPedido(v), atrasada = osAtrasada(v);
+                const resumoItens = (v.itens || []).map(i => `${Number(i.qtd) || 0}x ${escHtml(i.nome)}${i.entrega === 'FUTURA' ? ' <small style="color:var(--warning)">(futura)</small>' : ''}`).join('<br>');
+                const prox = temOS(v) ? OS_PROXIMA[v.osStatus] : null;
                 const botoes = [
-                    `<button class="btn btn-secondary btn-sm" title="Ver OS" onclick="visualizarVenda(${id})"><i class="fa-solid fa-eye"></i></button>`,
-                    prox && podeMudar ? `<button class="btn btn-cyan btn-sm" onclick="mudarEtapaOS(${id}, '${prox}')"><i class="fa-solid ${OS_BOTAO[v.osStatus][0]}"></i> ${OS_BOTAO[v.osStatus][1]}</button>` : '',
-                    v.osStatus === 'PRONTO' ? `<button class="btn btn-sm" style="background:#1faa59;color:#fff;" title="Avisar no WhatsApp" onclick="avisarClienteOS(${id})"><i class="fa-solid fa-whatsapp"></i> Avisar</button>` : '',
-                    `<button class="btn btn-secondary btn-sm" title="Imprimir OS" onclick="imprimirOS(${id})"><i class="fa-solid fa-file-lines"></i></button>`
+                    `<button class="btn btn-secondary btn-sm" onclick="abrirRecibo(${id})"><i class="fa-solid fa-receipt"></i> Abrir</button>`,
+                    prox && podeMudarOS() ? `<button class="btn btn-cyan btn-sm" onclick="mudarEtapaOS(${id}, '${prox}')"><i class="fa-solid ${OS_BOTAO[v.osStatus][0]}"></i> ${OS_BOTAO[v.osStatus][1]}</button>` : '',
+                    sit === 'PRONTO' ? `<button class="btn btn-sm" style="background:#1faa59;color:#fff;" onclick="avisarClienteOS(${id})"><i class="fa-solid fa-whatsapp"></i> Avisar</button>` : ''
                 ].join('');
                 return `<tr>
                     <td><strong>#${id}</strong></td>
                     <td>${escHtml(v.data)}</td>
-                    <td style="text-align:left;">${escHtml(v.clienteNome)}</td>
-                    <td style="font-size:0.8rem; text-align:left;">${resumoItens}</td>
-                    <td>${escHtml(v.laboratorio || '-')}</td>
-                    <td class="${atrasada ? 'os-atrasada' : ''}">${v.previsao ? isoParaBR(v.previsao) : '-'}${atrasada ? '<br><small>atrasada</small>' : ''}</td>
-                    <td><span class="os-status os-${escHtml(v.osStatus)}">${OS_ETAPAS[v.osStatus] || escHtml(v.osStatus)}</span></td>
+                    <td>${escHtml(v.clienteNome)}</td>
+                    <td style="font-size:0.8rem;">${resumoItens}</td>
+                    <td>${temOS(v) ? escHtml(v.laboratorio || '-') : '-'}</td>
+                    <td class="${atrasada ? 'os-atrasada' : ''}">${temOS(v) && v.previsao ? isoParaBR(v.previsao) : '-'}${atrasada ? '<br><small>atrasada</small>' : ''}</td>
+                    <td><span class="os-status os-${sit}">${OS_ETAPAS[sit] || escHtml(sit)}</span></td>
                     <td><strong style="color:var(--success);">${brl(v.valorTotal)}</strong></td>
                     <td><div class="os-acoes">${botoes}</div></td>
                 </tr>`;
             }).join('');
         }
 
-        function abrirModalNovaVenda() {
+        // ---------- TELA DE NOVO PEDIDO ----------
+        let pedidoAtual = null;
+        function novoPedidoVazio() { return { clienteId: null, itens: [], cliRapido: false }; }
+        function abrirModalNovaVenda() { abrirTelaPedido(); }     // nome antigo, mantido por compatibilidade
+
+        function abrirTelaPedido(novo = false) {
             if (!verificarPermissaoAcao('ADD_VENDA')) return;
-
-            vendaItensTemporarios = [];
-
-            // Campos da OS: previsão padrão de 7 dias e laboratórios já usados
-            const previsao = new Date(); previsao.setDate(previsao.getDate() + 7);
-            document.getElementById('venda_os_status').value = 'AGUARDANDO_LAB';
-            document.getElementById('venda_os_lab_campos').style.display = '';
-            document.getElementById('venda_os_previsao').value = isoLocal(previsao);
-            document.getElementById('venda_os_obs').value = '';
-            document.getElementById('venda_os_lab').value = '';
-            document.getElementById('dl_laboratorios').innerHTML = [...new Set(vendas.map(v => v.laboratorio).filter(Boolean))]
-                .map(l => `<option value="${escHtml(l)}"></option>`).join('');
-
-            const searchInput = document.getElementById('venda_cliente_search');
-            if (searchInput) searchInput.value = '';
-            document.getElementById('venda_cliente_id').value = '';
-
-            const datalistCli = document.getElementById('venda_clientes_datalist');
-            datalistCli.innerHTML = '';
-            datalistCli.innerHTML = clientes.filter(c => c.ativo !== false)
-                .map(c => `<option value="${escHtml(c.nome)} - CPF: ${escHtml(c.cpf)}"></option>`).join('');
-
-            const selectProd = document.getElementById('venda_item_prod_select');
-            selectProd.innerHTML = '<option value="">-- Selecione o Produto --</option>';
-            produtos.forEach(p => {
-                if (p.qtd > 0 && !p.arquivado) {
-                    selectProd.innerHTML += `<option value="${escHtml(p.cod_barras)}">${escHtml(p.nome)} - ${brl(p.venda)} (${Number(p.qtd)} em estoque)</option>`;
-                }
-            });
-
-            atualizarDadosClienteNovaVenda();
-            renderItensVendaTemp();
-            document.getElementById('modalNovaVenda').classList.add('active');
+            if (!pedidoAtual || novo) {
+                pedidoAtual = novoPedidoVazio();
+                ['ped_prod_busca', 'ped_desconto', 'ped_grau_prof', 'ped_od_sph', 'ped_od_cyl', 'ped_od_axis', 'ped_add', 'ped_oe_sph', 'ped_oe_cyl', 'ped_oe_axis', 'ped_os_lab', 'ped_os_obs']
+                    .forEach(id => { document.getElementById(id).value = ''; });
+                document.getElementById('ped_grau_tipo').value = 'LONGE';
+                document.getElementById('ped_forma_pagto').value = 'PIX';
+                const prev = new Date(); prev.setDate(prev.getDate() + 7);
+                document.getElementById('ped_os_previsao').value = isoLocal(prev);
+            }
+            document.getElementById('dl_laboratorios').innerHTML = [...new Set(vendas.map(v => v.laboratorio).filter(Boolean))].map(l => `<option value="${escHtml(l)}"></option>`).join('');
+            renderClientePedido(); renderItensPedido();
+            showMainTab('pedido', document.getElementById('nav-pedido-novo'));
+            window.scrollTo(0, 0);
         }
 
-        function atualizarDadosClienteNovaVenda() {
-            const val = document.getElementById('venda_cliente_search').value.trim().toLowerCase();
-            const valClean = val.replace(/\D/g, '');
+        function descartarPedido() {
+            if (pedidoAtual && (pedidoAtual.itens.length || pedidoAtual.clienteId) && !confirm('Descartar este pedido?')) return;
+            pedidoAtual = null;
+            showMainTab('vendas', document.getElementById('nav-vendas'));
+        }
 
-            const cli = clientes.find(c => {
-                if (!val) return false;
-                const nomeLower = c.nome.toLowerCase();
-                const cpf = String(c.cpf || '');
-                const cpfClean = cpf.replace(/\D/g, '');
-                const fullText = `${nomeLower} - cpf: ${cpf.toLowerCase()}`;
-                
-                return nomeLower === val || 
-                       cpf.toLowerCase() === val || 
-                       fullText === val ||
-                       (valClean.length >= 8 && cpfClean === valClean) ||
-                       nomeLower.includes(val) ||
-                       cpf.includes(val);
-            });
-
+        // Cliente: busca com sugestões ou cadastro rápido
+        function renderClientePedido() {
+            const area = document.getElementById('ped_cli_area');
+            const cli = clientes.find(c => c.id === pedidoAtual.clienteId);
             if (cli) {
-                document.getElementById('venda_cliente_id').value = cli.id;
-                document.getElementById('venda_cli_cpf').textContent = cli.cpf;
-                document.getElementById('venda_cli_tel').textContent = cli.tel;
-                document.getElementById('venda_cli_endereco').textContent = cli.endereco;
-            } else {
-                document.getElementById('venda_cliente_id').value = '';
-                document.getElementById('venda_cli_cpf').textContent = '-';
-                document.getElementById('venda_cli_tel').textContent = '-';
-                document.getElementById('venda_cli_endereco').textContent = '-';
-            }
-        }
-
-        function adicionarItemVendaTemp() {
-            const cod = document.getElementById('venda_item_prod_select').value;
-            const qtdInput = parseInt(document.getElementById('venda_item_qtd').value);
-
-            if (!cod || isNaN(qtdInput) || qtdInput <= 0) {
-                showToast('Selecione um produto e uma quantidade válida!', 'warning');
+                const ini = String(cli.nome || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+                area.innerHTML = `<div class="cli-escolhido">
+                    <div class="cli-row-avatar">${escHtml(ini)}</div>
+                    <div class="dados"><b>${escHtml(cli.nome)}</b>${escHtml([cli.cpf && 'CPF ' + cli.cpf, cli.tel].filter(Boolean).join(' · ') || 'Sem CPF/telefone')}<br>${escHtml(cli.endereco || '')}</div>
+                    <button class="btn btn-outline btn-sm" onclick="pedidoAtual.clienteId = null; renderClientePedido(); renderResumoPedido(); document.getElementById('ped_cli_busca').focus()">Trocar</button>
+                </div>`;
                 return;
             }
-
-            const prod = produtos.find(p => p.cod_barras === cod);
-
-            if (!prod) return;
-
-            if (qtdInput > prod.qtd) {
-                showToast(`Estoque insuficiente! Apenas ${prod.qtd} unidades disponíveis.`, 'warning');
-                return;
-            }
-
-            const itemExistente = vendaItensTemporarios.find(i => i.cod_barras === cod);
-            if (itemExistente) {
-                if (itemExistente.qtd + qtdInput > prod.qtd) {
-                    showToast(`Quantidade total no pedido excede estoque disponível (${prod.qtd}).`, 'warning');
-                    return;
-                }
-                itemExistente.qtd += qtdInput;
-                itemExistente.subtotal = itemExistente.qtd * itemExistente.venda;
-            } else {
-                vendaItensTemporarios.push({
-                    cod_barras: prod.cod_barras,
-                    nome: prod.nome,
-                    venda: prod.venda,
-                    qtd: qtdInput,
-                    subtotal: qtdInput * prod.venda
-                });
-            }
-
-            renderItensVendaTemp();
+            area.innerHTML = `<div class="busca-auto">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="ped_cli_busca" placeholder="Nome, CPF ou telefone do cliente" autocomplete="off" oninput="sugerirClientes()" onfocus="sugerirClientes()"
+                           onkeydown="if(event.key==='Enter'){event.preventDefault(); const b = document.querySelector('#ped_cli_sugestoes button'); if (b) b.click();}">
+                    <div class="sugestoes" id="ped_cli_sugestoes"></div>
+                </div>
+                <div style="margin-top:10px;"><button class="btn-link" onclick="pedidoAtual.cliRapido = !pedidoAtual.cliRapido; renderClientePedido()"><i class="fa-solid fa-user-plus"></i> ${pedidoAtual.cliRapido ? 'Fechar cadastro rápido' : 'Cadastrar cliente novo'}</button></div>
+                ${pedidoAtual.cliRapido ? `<div class="cli-rapido">
+                    <div class="form-group"><label>Nome completo <span class="obrig">*</span></label><input type="text" id="rap_nome"></div>
+                    <div class="form-group"><label>WhatsApp <span class="obrig">*</span></label><input type="text" id="rap_tel" maxlength="15" inputmode="tel" placeholder="(11) 90000-0000" oninput="this.value = mascaraTelefone(this.value)"></div>
+                    <div class="form-group"><label>CPF</label><input type="text" id="rap_cpf" maxlength="14" inputmode="numeric" placeholder="Opcional" oninput="this.value = mascaraCPF(this.value)"></div>
+                    <button class="btn btn-cyan" onclick="salvarClienteRapido()"><i class="fa-solid fa-check"></i> Salvar</button>
+                </div>` : ''}`;
         }
 
-        function removerItemVendaTemp(index) {
-            vendaItensTemporarios.splice(index, 1);
-            renderItensVendaTemp();
+        function sugerirClientes() {
+            const campo = document.getElementById('ped_cli_busca'), caixa = document.getElementById('ped_cli_sugestoes');
+            const termo = normTxt(campo.value), dig = campo.value.replace(/\D/g, '');
+            if (!termo) { caixa.classList.remove('aberta'); return; }
+            const achados = clientes.filter(c => c.ativo !== false && (normTxt(c.nome).includes(termo) || normTxt(c.apelido).includes(termo)
+                || (dig.length >= 3 && [c.cpf, c.tel].some(x => String(x || '').replace(/\D/g, '').includes(dig))))).slice(0, 8);
+            caixa.innerHTML = achados.length ? achados.map(c => `<button type="button" onclick="pedidoAtual.clienteId = ${Number(c.id)}; renderClientePedido(); renderResumoPedido(); document.getElementById('ped_prod_busca').focus()">
+                    <span>${escHtml(c.nome)}<small>${escHtml([c.cpf, c.tel].filter(Boolean).join(' · '))}</small></span><i class="fa-solid fa-chevron-right"></i></button>`).join('')
+                : `<div class="vazio">Nenhum cliente encontrado. Use "Cadastrar cliente novo".</div>`;
+            caixa.classList.add('aberta');
         }
 
-        function renderItensVendaTemp() {
-            const tb = document.getElementById('tb-venda-itens-temp');
-            tb.innerHTML = '';
-
-            let total = 0;
-
-            if (vendaItensTemporarios.length === 0) {
-                tb.innerHTML = '<tr><td colspan="5" style="text-align:center; color: var(--text-muted);">Nenhum produto adicionado à venda.</td></tr>';
-            } else {
-                vendaItensTemporarios.forEach((item, index) => {
-                    total += item.subtotal;
-                    tb.innerHTML += `<tr>
-                        <td>${escHtml(item.nome)}</td>
-                        <td>R$ ${Number(item.venda).toFixed(2)}</td>
-                        <td>${item.qtd}</td>
-                        <td>R$ ${Number(item.subtotal).toFixed(2)}</td>
-                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removerItemVendaTemp(${index})"><i class="fa-solid fa-trash"></i></button></td>
-                    </tr>`;
-                });
-            }
-
-            document.getElementById('venda_total_display').textContent = `R$ ${total.toFixed(2)}`;
-        }
-
-        let vendaEmAndamento = false;
-        async function finalizarVenda(e) {
-            e.preventDefault();
-            if (!verificarPermissaoAcao('ADD_VENDA')) return;
-            if (vendaEmAndamento) return;
-
-            const cliId = parseInt(document.getElementById('venda_cliente_id').value);
-            const cli = clientes.find(c => c.id === cliId);
-            if (!cli) { showToast('Selecione um cliente para finalizar a venda!', 'warning'); return; }
-            if (vendaItensTemporarios.length === 0) { showToast('Adicione pelo menos um produto ao pedido!', 'warning'); return; }
-
-            const osStatus = document.getElementById('venda_os_status').value;
-            const vaiProLab = osStatus !== 'ENTREGUE';
-            const previsao = vaiProLab ? document.getElementById('venda_os_previsao').value : '';
-            if (vaiProLab && !previsao) { showToast('Informe a previsão de entrega da OS.', 'warning'); return; }
-
-            const total = vendaItensTemporarios.reduce((acc, i) => acc + i.subtotal, 0);
-            const formaPagtoSelect = document.getElementById('venda_forma_pagto');
-            const agora = new Date().toISOString();
-            const quem = usuarioLogado ? usuarioLogado.nome : '';
-            const val = id => document.getElementById(id).value.trim();
-
-            let novaVenda = {
-                data: new Date().toLocaleDateString('pt-BR'),
-                criadoEm: agora,
-                clienteId: cli.id,
-                clienteNome: cli.nome,
-                clienteCpf: cli.cpf,
-                clienteTel: cli.tel,
-                itens: vendaItensTemporarios.map(i => ({ ...i })),
-                prescricao: {
-                    prof: val('venda_grau_prof'),
-                    tipo: document.getElementById('venda_grau_tipo').value,
-                    od_sph: val('venda_od_sph') || '0.00', od_cyl: val('venda_od_cyl') || '0.00', od_axis: val('venda_od_axis') || '0',
-                    oe_sph: val('venda_oe_sph') || '0.00', oe_cyl: val('venda_oe_cyl') || '0.00', oe_axis: val('venda_oe_axis') || '0',
-                    add: val('venda_add') || '0.00'
-                },
-                valorTotal: total,
-                formaPagto: formaPagtoSelect.options[formaPagtoSelect.selectedIndex].text,
-                vendedor: quem,
-                osStatus,
-                laboratorio: vaiProLab ? val('venda_os_lab') : '',
-                previsao,
-                osObs: val('venda_os_obs'),
-                historico: [{ status: osStatus, em: agora, por: quem }]
-            };
-
-            // 1) Grava a venda/OS (no banco online, se disponível)
-            vendaEmAndamento = true;
+        async function salvarClienteRapido() {
+            if (!verificarPermissaoAcao('ADD_CLIENTE')) return;
+            const v = id => document.getElementById(id).value.trim();
+            const nome = v('rap_nome'), tel = v('rap_tel'), cpf = v('rap_cpf'), cpfDig = cpf.replace(/\D/g, '');
+            const ok = validarCamposCliente([['rap_nome', nome.length >= 3], ['rap_tel', tel.replace(/\D/g, '').length >= 10], ['rap_cpf', !cpf || cpfDig.length === 11]]);
+            if (!ok) { showToast('Informe nome, WhatsApp com DDD e, se quiser, um CPF com 11 dígitos.', 'warning'); return; }
+            if (cpf && clientes.some(c => String(c.cpf || '').replace(/\D/g, '') === cpfDig)) { showToast('Já existe um cliente com este CPF. Busque pelo nome.', 'warning'); return; }
+            let novo = { id: proximoIdCliente(), nome, apelido: '', cpf, tel, email: '', cep: '', endereco: '', bairro: '', cidade: '', ativo: true, dataCadastro: isoLocal(new Date()) };
             try {
-                if (bancoOnlineOk()) {
-                    const linhas = await sbInserir('vendas', [vendaParaLinha(novaVenda)]);
-                    novaVenda = linhaParaVenda(linhas[0]);
-                } else {
-                    novaVenda.id = proximoId(vendas, 2000);
-                }
+                if (bancoOnlineOk()) novo = linhaParaCliente((await sbInserir('clientes', [clienteParaLinha(novo)]))[0]);
             } catch (err) {
                 console.error(err);
-                showToast('Não foi possível salvar a venda no banco online. Nada foi alterado; tente de novo.', 'danger');
+                showToast(/23505/.test(err.message) ? 'Já existe um cliente com este CPF.' : 'Não foi possível salvar o cliente no banco online.', 'danger');
+                return;
+            }
+            clientes.push(novo); salvarClientesBD();
+            pedidoAtual.clienteId = novo.id; pedidoAtual.cliRapido = false;
+            showToast(`Cliente ${novo.nome} cadastrado. Complete o endereço depois em Clientes.`);
+            renderClientePedido(); renderResumoPedido(); renderClientes();
+        }
+
+        // Produtos: busca com estoque visível
+        function sugerirProdutos() {
+            const campo = document.getElementById('ped_prod_busca'), caixa = document.getElementById('ped_prod_sugestoes');
+            const termo = normTxt(campo.value);
+            if (!termo) { caixa.classList.remove('aberta'); return; }
+            const achados = produtos.filter(p => !p.arquivado && [p.nome, p.referencia, p.cod_barras, p.marca].some(x => normTxt(x).includes(termo))).slice(0, 10);
+            caixa.innerHTML = achados.length ? achados.map(p => {
+                const est = Number(p.qtd) || 0;
+                return `<button type="button" data-cod="${escHtml(p.cod_barras)}" onclick="adicionarProdutoPedido(this.dataset.cod)">
+                    <span>${escHtml(p.nome)}<small>${escHtml([p.marca, p.referencia, p.cod_barras].filter(Boolean).join(' · '))} · ${brl(p.venda)}</small></span>
+                    <span class="tag-estoque ${est > 0 ? 'ok' : 'sem'}">${est > 0 ? est + ' em estoque' : 'Sem estoque · futura'}</span></button>`;
+            }).join('') : '<div class="vazio">Nenhum produto encontrado.</div>';
+            caixa.classList.add('aberta');
+        }
+        function adicionarPrimeiraSugestao() { const b = document.querySelector('#ped_prod_sugestoes button'); if (b) b.click(); }
+
+        const estoqueDe = cod => { const p = produtos.find(x => x.cod_barras === cod); return p ? Number(p.qtd) || 0 : 0; };
+        // Entrega imediata só se houver estoque para a quantidade (somando a mesma peça em outras linhas imediatas)
+        function cabeImediata(item) {
+            const outras = pedidoAtual.itens.filter(i => i !== item && i.cod_barras === item.cod_barras && i.entrega === 'IMEDIATA').reduce((a, i) => a + i.qtd, 0);
+            return estoqueDe(item.cod_barras) >= item.qtd + outras;
+        }
+
+        function adicionarProdutoPedido(cod) {
+            const p = produtos.find(x => x.cod_barras === cod);
+            if (!p) return;
+            const existente = pedidoAtual.itens.find(i => i.cod_barras === cod);
+            if (existente) {
+                existente.qtd = Math.min(existente.qtd + 1, 99);
+                if (existente.entrega === 'IMEDIATA' && !cabeImediata(existente)) { existente.entrega = 'FUTURA'; showToast(`Estoque insuficiente de "${p.nome}": passou para entrega futura.`, 'warning'); }
+            } else {
+                const item = { cod_barras: p.cod_barras, nome: p.nome, venda: Number(p.venda) || 0, qtd: 1, entrega: 'IMEDIATA' };
+                // Lentes de grau normalmente vão para montagem no laboratório
+                if (p.cat === 'LENTE_GRAU') item.entrega = 'FUTURA';
+                pedidoAtual.itens.push(item);
+                if (item.entrega === 'IMEDIATA' && !cabeImediata(item)) item.entrega = 'FUTURA';
+            }
+            const campo = document.getElementById('ped_prod_busca');
+            campo.value = ''; document.getElementById('ped_prod_sugestoes').classList.remove('aberta'); campo.focus();
+            renderItensPedido();
+        }
+
+        function alterarItemPedido(idx, campo, valor) {
+            const item = pedidoAtual.itens[idx]; if (!item) return;
+            if (campo === 'qtd') item.qtd = Math.max(1, Math.min(99, parseInt(valor, 10) || 1));
+            if (campo === 'entrega') item.entrega = valor;
+            if (item.entrega === 'IMEDIATA' && !cabeImediata(item)) {
+                item.entrega = 'FUTURA';
+                showToast(`Só há ${estoqueDe(item.cod_barras)} unidade(s) de "${item.nome}" em estoque. O item ficou como entrega futura.`, 'warning');
+            }
+            renderItensPedido();
+        }
+        function removerItemPedido(idx) { pedidoAtual.itens.splice(idx, 1); renderItensPedido(); }
+
+        function renderItensPedido() {
+            const tb = document.getElementById('ped_itens');
+            tb.innerHTML = pedidoAtual.itens.length ? pedidoAtual.itens.map((i, idx) => {
+                const est = estoqueDe(i.cod_barras);
+                return `<tr>
+                    <td>${escHtml(i.nome)}<br><small style="color:var(--text-muted)">${est} em estoque</small></td>
+                    <td><select onchange="alterarItemPedido(${idx}, 'entrega', this.value)">
+                        <option value="IMEDIATA" ${i.entrega === 'IMEDIATA' ? 'selected' : ''} ${est < 1 ? 'disabled' : ''}>Imediata</option>
+                        <option value="FUTURA" ${i.entrega === 'FUTURA' ? 'selected' : ''}>Futura (OS)</option>
+                    </select></td>
+                    <td><input type="number" min="1" max="99" value="${i.qtd}" onchange="alterarItemPedido(${idx}, 'qtd', this.value)"></td>
+                    <td>${brl(i.venda)}</td>
+                    <td><b>${brl(i.venda * i.qtd)}</b></td>
+                    <td><button class="btn btn-secondary btn-sm" title="Remover" onclick="removerItemPedido(${idx})"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>`;
+            }).join('') : '<tr><td colspan="6" class="vazio-itens">Busque um produto acima para adicionar ao pedido.</td></tr>';
+            document.getElementById('ped_sec_os').hidden = !pedidoAtual.itens.some(i => i.entrega === 'FUTURA');
+            renderResumoPedido();
+        }
+
+        function renderResumoPedido() {
+            if (!pedidoAtual) return;
+            const soma = tipo => pedidoAtual.itens.filter(i => i.entrega === tipo).reduce((a, i) => a + i.venda * i.qtd, 0);
+            const sub = subtotalItens(pedidoAtual.itens);
+            const desc = Math.min(Math.max(parseFloat(document.getElementById('ped_desconto').value) || 0, 0), sub);
+            document.getElementById('ped_res_imediata').textContent = brl(soma('IMEDIATA'));
+            document.getElementById('ped_res_futura').textContent = brl(soma('FUTURA'));
+            document.getElementById('ped_res_subtotal').textContent = brl(sub);
+            document.getElementById('ped_res_total').textContent = brl(sub - desc);
+            const futuros = pedidoAtual.itens.some(i => i.entrega === 'FUTURA');
+            document.getElementById('ped_res_aviso').textContent = !pedidoAtual.clienteId ? 'Escolha o cliente.'
+                : !pedidoAtual.itens.length ? 'Adicione os produtos.'
+                : futuros ? 'Ao finalizar: os itens imediatos saem do estoque, os futuros geram uma Ordem de Serviço, e o recibo é emitido.'
+                : 'Ao finalizar: os itens saem do estoque e o recibo é emitido (faturamento imediato).';
+        }
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.busca-auto')) document.querySelectorAll('.sugestoes.aberta').forEach(c => c.classList.remove('aberta'));
+        });
+
+        let pedidoEmAndamento = false;
+        async function finalizarPedido() {
+            if (!verificarPermissaoAcao('ADD_VENDA') || pedidoEmAndamento) return;
+            const ped = pedidoAtual;
+            const cli = clientes.find(c => c.id === ped.clienteId);
+            if (!cli) { showToast('Escolha o cliente do pedido.', 'warning'); return; }
+            if (!ped.itens.length) { showToast('Adicione pelo menos um produto.', 'warning'); return; }
+            // confere o estoque de novo (pode ter mudado)
+            for (const i of ped.itens) if (i.entrega === 'IMEDIATA' && !cabeImediata(i)) { alterarItemPedido(ped.itens.indexOf(i), 'entrega', 'IMEDIATA'); return; }
+
+            const futuros = ped.itens.some(i => i.entrega === 'FUTURA');
+            const v = id => document.getElementById(id).value.trim();
+            const previsao = futuros ? v('ped_os_previsao') : '';
+            if (futuros && !previsao) { showToast('Informe a previsão de entrega da OS.', 'warning'); document.getElementById('ped_os_previsao').focus(); return; }
+
+            const sub = subtotalItens(ped.itens);
+            const desconto = Math.min(Math.max(parseFloat(v('ped_desconto')) || 0, 0), sub);
+            const agora = new Date().toISOString(), quem = usuarioLogado ? usuarioLogado.nome : '';
+            const status = futuros ? 'AGUARDANDO_LAB' : 'ENTREGUE';
+
+            let venda = {
+                data: new Date().toLocaleDateString('pt-BR'), criadoEm: agora,
+                clienteId: cli.id, clienteNome: cli.nome, clienteCpf: cli.cpf, clienteTel: cli.tel,
+                itens: ped.itens.map(i => ({ cod_barras: i.cod_barras, nome: i.nome, venda: i.venda, qtd: i.qtd, subtotal: i.venda * i.qtd, entrega: i.entrega, baixado: i.entrega === 'IMEDIATA' })),
+                prescricao: futuros ? {
+                    prof: v('ped_grau_prof'), tipo: document.getElementById('ped_grau_tipo').value,
+                    od_sph: v('ped_od_sph'), od_cyl: v('ped_od_cyl'), od_axis: v('ped_od_axis'),
+                    oe_sph: v('ped_oe_sph'), oe_cyl: v('ped_oe_cyl'), oe_axis: v('ped_oe_axis'), add: v('ped_add')
+                } : null,
+                desconto, valorTotal: sub - desconto,
+                formaPagto: FORMAS_PAGTO[document.getElementById('ped_forma_pagto').value],
+                vendedor: quem, osStatus: status,
+                laboratorio: futuros ? v('ped_os_lab') : '', previsao, osObs: futuros ? v('ped_os_obs') : '',
+                historico: [{ status: futuros ? 'AGUARDANDO_LAB' : 'FATURADO', em: agora, por: quem }]
+            };
+
+            pedidoEmAndamento = true;
+            const botao = document.getElementById('ped_finalizar'); botao.disabled = true;
+            try {
+                if (bancoOnlineOk()) venda = linhaParaVenda((await sbInserir('vendas', [vendaParaLinha(venda)]))[0]);
+                else venda.id = proximoId(vendas, 2000);
+            } catch (err) {
+                console.error(err);
+                showToast('Não foi possível salvar o pedido no banco online. Nada foi alterado; tente de novo.', 'danger');
                 return;
             } finally {
-                vendaEmAndamento = false;
+                pedidoEmAndamento = false; botao.disabled = false;
             }
 
-            // 2) Baixa no estoque (sincroniza com o banco sozinho)
-            novaVenda.itens.forEach(item => {
-                const prod = produtos.find(p => p.cod_barras === item.cod_barras);
-                if (prod) {
-                    prod.qtd -= item.qtd;
-                    logSQL(`UPDATE PRODUTO SET QTD_ESTOQUE = ${prod.qtd} WHERE CODIGO_BARRAS = ${sqlTxt(prod.cod_barras)};`);
-                }
+            // Itens imediatos saem do estoque agora
+            venda.itens.filter(i => i.entrega === 'IMEDIATA').forEach(i => {
+                const p = produtos.find(x => x.cod_barras === i.cod_barras);
+                if (p) { p.qtd = Number(p.qtd) - i.qtd; logSQL(`UPDATE PRODUTO SET QTD_ESTOQUE = ${p.qtd} WHERE CODIGO_BARRAS = ${sqlTxt(p.cod_barras)};`); }
             });
-
-            vendas.unshift(novaVenda);
-            salvarVendasBD();
-            salvarProdutosBD();
-            logSQL(`INSERT INTO VENDAS (ID, CLIENTE_ID, VALOR_TOTAL, FORMA_PAGTO, OS_STATUS, LABORATORIO, PREVISAO_ENTREGA) VALUES (${novaVenda.id}, ${cli.id}, ${total}, ${sqlTxt(novaVenda.formaPagto)}, ${sqlTxt(osStatus)}, ${sqlTxt(novaVenda.laboratorio)}, ${sqlTxt(previsao)}); COMMIT;`);
-
-            showToast(`Venda & OS #${novaVenda.id} emitida com sucesso!`);
-            fecharModais();
+            vendas.unshift(venda);
+            salvarVendasBD(); salvarProdutosBD();
+            logSQL(`INSERT INTO VENDAS (ID, CLIENTE_ID, VALOR_TOTAL, DESCONTO, OS_STATUS) VALUES (${venda.id}, ${cli.id}, ${venda.valorTotal}, ${desconto}, ${sqlTxt(status)}); COMMIT;`);
+            showToast(futuros ? `Pedido nº ${venda.id} registrado com Ordem de Serviço.` : `Pedido nº ${venda.id} faturado.`);
+            pedidoAtual = null;
             renderTabelasGerais();
-            visualizarVenda(novaVenda.id);
+            abrirRecibo(venda.id);
         }
 
-        function visualizarVenda(idVenda) {
-            const v = vendas.find(item => Number(item.id) === Number(idVenda));
-            if (!v) return;
-            const id = Number(v.id);
+        // ---------- RECIBO / DETALHE DO PEDIDO (tela, não janela) ----------
+        function visualizarVenda(id) { abrirRecibo(id); }   // nome antigo
+        function imprimirOS(id) { abrirRecibo(id); setTimeout(() => window.print(), 150); }
 
-            document.getElementById('det_venda_id').textContent = `#${id}`;
-            const st = document.getElementById('det_venda_status');
-            st.className = `os-status os-${v.osStatus}`;
-            st.textContent = OS_ETAPAS[v.osStatus] || v.osStatus;
-            document.getElementById('det_venda_data').textContent = v.criadoEm ? dataHoraBR(v.criadoEm) : v.data;
-            document.getElementById('det_venda_cliente').textContent = `${v.clienteNome}${v.clienteCpf ? ` (CPF: ${v.clienteCpf})` : ''}${v.clienteTel ? ` · ${v.clienteTel}` : ''}`;
-            document.getElementById('det_venda_pagto').textContent = v.formaPagto || '-';
-            document.getElementById('det_venda_total').textContent = brl(v.valorTotal);
-            document.getElementById('det_os_lab').textContent = v.laboratorio || '-';
-            document.getElementById('det_os_previsao').textContent = v.previsao ? isoParaBR(v.previsao) + (osAtrasada(v) ? ' (atrasada)' : '') : '-';
-            document.getElementById('det_os_previsao').className = osAtrasada(v) ? 'os-atrasada' : '';
-            document.getElementById('det_os_obs').textContent = v.osObs || '-';
-            document.getElementById('det_os_vendedor').textContent = v.vendedor || '-';
+        function htmlRecibo(v) {
+            const e = escHtml, os = temOS(v), p = v.prescricao || {};
+            const sub = subtotalItens(v.itens), desc = Number(v.desconto) || Math.max(0, sub - Number(v.valorTotal || 0));
+            const entregaTxt = i => i.entrega === 'FUTURA' ? (i.baixado ? 'Futura · entregue' : 'Futura (OS)') : 'Imediata';
+            return `
+                <div class="rc-cab">
+                    <div><div class="rc-loja">Ótica Estações MZ</div><div class="rc-sub">${v.osStatus === 'CANCELADA' ? 'Pedido cancelado' : 'Recibo de venda'}</div></div>
+                    <div class="rc-num">Pedido nº ${Number(v.id)}<br><small>${e(v.criadoEm ? dataHoraBR(v.criadoEm) : v.data)}</small></div>
+                </div>
+                <div class="rc-grade">
+                    <div><b>Cliente:</b> ${e(v.clienteNome)}</div><div><b>CPF:</b> ${e(v.clienteCpf || '-')}</div>
+                    <div><b>Telefone:</b> ${e(v.clienteTel || '-')}</div><div><b>Vendedor:</b> ${e(v.vendedor || '-')}</div>
+                </div>
+                <div class="rc-declara">Recebemos de <b>${e(v.clienteNome)}</b> o valor de <b>${brl(v.valorTotal)}</b> (${e(v.formaPagto || '-')}) referente aos produtos abaixo.</div>
+                <table>
+                    <thead><tr><th>Produto</th><th>Entrega</th><th class="dir">Qtd</th><th class="dir">Unitário</th><th class="dir">Subtotal</th></tr></thead>
+                    <tbody>${(v.itens || []).map(i => `<tr><td>${e(i.nome)}</td><td>${entregaTxt(i)}</td><td class="dir">${Number(i.qtd) || 0}</td><td class="dir">${brl(i.venda)}</td><td class="dir">${brl(Number(i.venda) * Number(i.qtd))}</td></tr>`).join('')}</tbody>
+                </table>
+                <div class="rc-totais">
+                    <div><span>Subtotal</span><span>${brl(sub)}</span></div>
+                    ${desc > 0.004 ? `<div><span>Desconto</span><span>- ${brl(desc)}</span></div>` : ''}
+                    <div class="forte"><span>Total</span><span>${brl(v.valorTotal)}</span></div>
+                </div>
+                ${os ? `<div class="rc-os">
+                    <h5>Ordem de Serviço nº ${Number(v.id)} · ${e(OS_ETAPAS[v.osStatus] || v.osStatus)}</h5>
+                    <div class="rc-grade" style="margin-bottom:6px;">
+                        <div><b>Laboratório:</b> ${e(v.laboratorio || '-')}</div><div><b>Previsão de entrega:</b> ${v.previsao ? isoParaBR(v.previsao) : '-'}</div>
+                        <div><b>Tipo:</b> ${e(p.tipo || '-')}</div><div><b>Profissional:</b> ${e(p.prof || '-')}</div>
+                    </div>
+                    <table><thead><tr><th></th><th>Esférico</th><th>Cilíndrico</th><th>Eixo</th><th>Adição</th></tr></thead><tbody>
+                        <tr><th>OD</th><td>${e(p.od_sph || '')}</td><td>${e(p.od_cyl || '')}</td><td>${p.od_axis ? e(p.od_axis) + '°' : ''}</td><td>${e(p.add || '')}</td></tr>
+                        <tr><th>OE</th><td>${e(p.oe_sph || '')}</td><td>${e(p.oe_cyl || '')}</td><td>${p.oe_axis ? e(p.oe_axis) + '°' : ''}</td><td>${e(p.add || '')}</td></tr>
+                    </tbody></table>
+                    ${v.osObs ? `<div><b>Observação:</b> ${e(v.osObs)}</div>` : ''}
+                    <div style="margin-top:4px; font-size:11.5px;">Apresente este recibo para retirar os itens de entrega futura.</div>
+                </div>` : ''}
+                <div class="rc-ass"><div>Assinatura do cliente</div><div>Ótica Estações MZ</div></div>
+                <div class="rc-rodape">Obrigado pela preferência! · Dúvidas ou ajustes: fale com a loja pelo WhatsApp.</div>`;
+        }
 
-            const grauDiv = document.getElementById('det_venda_grau');
-            if (v.prescricao) {
-                const r = {}; Object.keys(v.prescricao).forEach(k => r[k] = escHtml(v.prescricao[k]));
-                grauDiv.innerHTML = `
-                    <strong>Tipo:</strong> ${r.tipo} | <strong>Profissional:</strong> ${r.prof || '-'}<br>
-                    <strong>OD:</strong> SPH ${r.od_sph} / CYL ${r.od_cyl} / EIXO ${r.od_axis}°<br>
-                    <strong>OE:</strong> SPH ${r.oe_sph} / CYL ${r.oe_cyl} / EIXO ${r.oe_axis}° | <strong>ADD:</strong> ${r.add}`;
-            } else {
-                grauDiv.innerHTML = '<em>Nenhuma prescrição cadastrada para esta venda.</em>';
-            }
-
-            document.getElementById('det_venda_itens_tb').innerHTML = (v.itens || []).map(i => `<tr>
-                    <td>${escHtml(i.nome)}</td><td>${Number(i.qtd) || 0}</td><td>${brl(i.venda)}</td><td>${brl(i.subtotal)}</td>
-                </tr>`).join('');
-
+        let reciboAbertoId = null;
+        function abrirRecibo(idVenda) {
+            const v = vendas.find(x => Number(x.id) === Number(idVenda));
+            if (!v) { showToast('Pedido não encontrado.', 'warning'); return; }
+            reciboAbertoId = Number(v.id);
+            const id = Number(v.id), sit = situacaoPedido(v), os = temOS(v), prox = os ? OS_PROXIMA[v.osStatus] : null;
+            document.getElementById('rec_titulo').textContent = `Pedido nº ${id}`;
+            document.getElementById('recibo').innerHTML = htmlRecibo(v);
             const hist = Array.isArray(v.historico) ? v.historico : [];
-            document.getElementById('det_os_historico').innerHTML = hist.length
-                ? hist.map(h => `<li><b>${escHtml(OS_ETAPAS[h.status] || h.status)}</b> · ${escHtml(dataHoraBR(h.em))}${h.por ? ` · ${escHtml(h.por)}` : ''}</li>`).join('')
-                : '<li>Sem registro de andamento (venda anterior ao controle de OS).</li>';
-
-            const podeMudar = usuarioLogado && ['ADMINISTRADOR', 'VENDEDOR'].includes(usuarioLogado.cargo);
-            const prox = OS_PROXIMA[v.osStatus];
-            document.getElementById('det_os_acoes').innerHTML = [
-                podeMudar && OS_ABERTAS.includes(v.osStatus) ? `<button class="btn btn-danger btn-sm" onclick="mudarEtapaOS(${id}, 'CANCELADA')"><i class="fa-solid fa-xmark"></i> Cancelar OS</button>` : '',
-                `<button class="btn btn-secondary" onclick="imprimirOS(${id})"><i class="fa-solid fa-file-lines"></i> Imprimir</button>`,
-                `<button class="btn" style="background:#1faa59;color:#fff;" onclick="avisarClienteOS(${id})"><i class="fa-solid fa-whatsapp"></i> WhatsApp</button>`,
-                prox && podeMudar ? `<button class="btn btn-cyan" onclick="mudarEtapaOS(${id}, '${prox}')"><i class="fa-solid ${OS_BOTAO[v.osStatus][0]}"></i> ${OS_BOTAO[v.osStatus][1]}</button>` : '',
-                `<button class="btn btn-secondary" onclick="fecharModais()">Fechar</button>`
-            ].join('');
-
-            document.getElementById('modalDetalhesVenda').classList.add('active');
+            document.getElementById('rec_lateral').innerHTML = `
+                <h4>Situação <span class="os-status os-${sit}">${OS_ETAPAS[sit] || escHtml(sit)}</span></h4>
+                <div class="info">
+                    ${os ? `<div>Previsão: <b class="${osAtrasada(v) ? 'os-atrasada' : ''}">${v.previsao ? isoParaBR(v.previsao) : '-'}${osAtrasada(v) ? ' (atrasada)' : ''}</b></div>
+                    <div>Laboratório: <b>${escHtml(v.laboratorio || '-')}</b></div>` : '<div>Faturamento imediato: todos os itens entregues na venda.</div>'}
+                    <div>Total: <b>${brl(v.valorTotal)}</b> · ${escHtml(v.formaPagto || '-')}</div>
+                </div>
+                <h5 style="color:white; font-size:0.85rem; margin-bottom:6px;">Andamento</h5>
+                <ul class="os-linha-tempo">${hist.length ? hist.map(h => `<li><b>${escHtml(OS_ETAPAS[h.status] || h.status)}</b> · ${escHtml(dataHoraBR(h.em))}${h.por ? ` · ${escHtml(h.por)}` : ''}</li>`).join('') : '<li>Sem registro de andamento.</li>'}</ul>
+                <div class="acoes">
+                    ${prox && podeMudarOS() ? `<button class="btn btn-cyan" onclick="mudarEtapaOS(${id}, '${prox}')"><i class="fa-solid ${OS_BOTAO[v.osStatus][0]}"></i> ${OS_BOTAO[v.osStatus][1]}</button>` : ''}
+                    <button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-file-lines"></i> Imprimir recibo</button>
+                    <button class="btn" style="background:#1faa59;color:#fff;" onclick="avisarClienteOS(${id})"><i class="fa-solid fa-whatsapp"></i> ${sit === 'PRONTO' ? 'Avisar que está pronto' : 'Enviar ao cliente'}</button>
+                    ${podeMudarOS() && v.osStatus !== 'CANCELADA' && (OS_ABERTAS.includes(v.osStatus) || !os) ? `<button class="btn btn-secondary" onclick="mudarEtapaOS(${id}, 'CANCELADA')"><i class="fa-solid fa-xmark"></i> Cancelar pedido</button>` : ''}
+                </div>`;
+            showMainTab('recibo', document.getElementById('nav-vendas'));
+            window.scrollTo(0, 0);
         }
 
-        // Avança (ou cancela) a OS e registra quem fez e quando
+        // Avança (ou cancela) e registra quem fez e quando
         async function mudarEtapaOS(idVenda, novoStatus) {
             if (!verificarPermissaoAcao('ADD_VENDA')) return;
             const v = vendas.find(item => Number(item.id) === Number(idVenda));
             if (!v || v.osStatus === novoStatus) return;
-            if (novoStatus === 'CANCELADA' && !confirm(`Cancelar a OS nº ${v.id}? Os produtos voltam para o estoque.`)) return;
+            if (novoStatus === 'CANCELADA' && !confirm(`Cancelar o pedido nº ${v.id}? Os itens que já saíram do estoque voltam para ele.`)) return;
 
-            const anterior = { osStatus: v.osStatus, historico: v.historico };
+            const anterior = JSON.parse(JSON.stringify({ osStatus: v.osStatus, historico: v.historico, itens: v.itens }));
+            const movEstoque = [];     // [cod, delta]
+            if (novoStatus === 'ENTREGUE') {
+                (v.itens || []).forEach(i => { if (i.baixado === false) { i.baixado = true; movEstoque.push([i.cod_barras, -Number(i.qtd)]); } });
+            }
+            if (novoStatus === 'CANCELADA') {
+                (v.itens || []).forEach(i => { if (i.baixado !== false) { movEstoque.push([i.cod_barras, Number(i.qtd)]); i.baixado = false; } });
+            }
             v.osStatus = novoStatus;
             v.historico = [...(v.historico || []), { status: novoStatus, em: new Date().toISOString(), por: usuarioLogado ? usuarioLogado.nome : '' }];
             try {
-                if (bancoOnlineOk()) await sbAtualizar('vendas', v.id, { os_status: v.osStatus, historico: v.historico });
+                if (bancoOnlineOk()) await sbAtualizar('vendas', v.id, { os_status: v.osStatus, historico: v.historico, itens: v.itens });
             } catch (err) {
                 console.error(err);
                 Object.assign(v, anterior);
-                showToast('Não foi possível atualizar a OS no banco online. Tente de novo.', 'danger');
+                showToast('Não foi possível atualizar o pedido no banco online. Tente de novo.', 'danger');
                 return;
             }
-            if (novoStatus === 'CANCELADA') {
-                (v.itens || []).forEach(item => {
-                    const prod = produtos.find(p => p.cod_barras === item.cod_barras);
-                    if (prod) prod.qtd = Number(prod.qtd) + Number(item.qtd);
-                });
-                salvarProdutosBD();
-            }
+            movEstoque.forEach(([cod, delta]) => { const p = produtos.find(x => x.cod_barras === cod); if (p) p.qtd = Number(p.qtd) + delta; });
+            if (movEstoque.length) salvarProdutosBD();
             salvarVendasBD();
             logSQL(`UPDATE VENDAS SET OS_STATUS = ${sqlTxt(novoStatus)} WHERE ID = ${Number(v.id)}; COMMIT;`);
-            showToast(novoStatus === 'PRONTO'
-                ? `OS nº ${v.id} pronta! Clique em "Avisar" para chamar o cliente no WhatsApp.`
-                : `OS nº ${v.id}: ${OS_ETAPAS[novoStatus]}.`, novoStatus === 'CANCELADA' ? 'warning' : 'success');
+            showToast(novoStatus === 'PRONTO' ? `OS nº ${v.id} pronta! Use "Avisar" para chamar o cliente no WhatsApp.` : `Pedido nº ${v.id}: ${OS_ETAPAS[novoStatus]}.`, novoStatus === 'CANCELADA' ? 'warning' : 'success');
             renderTabelasGerais();
-            if (document.getElementById('modalDetalhesVenda').classList.contains('active')) visualizarVenda(v.id);
+            if (reciboAbertoId === Number(v.id) && document.getElementById('page-recibo').classList.contains('active')) abrirRecibo(v.id);
         }
 
         function telefoneOS(v) {
@@ -2779,54 +2840,16 @@
             const tel = telefoneOS(v);
             if (!tel) { showToast('Este cliente não tem telefone cadastrado.', 'warning'); return; }
             const nome = String(v.clienteNome || '').split(' ')[0];
+            const itens = (v.itens || []).map(i => `• ${i.qtd}x ${i.nome}${i.entrega === 'FUTURA' ? ' (entrega futura)' : ''}`).join('\n');
             const textos = {
-                AGUARDANDO_LAB: `Olá, ${nome}! Recebemos seu pedido na Ótica Estações MZ (OS nº ${v.id}).${v.previsao ? ` A previsão de entrega é ${isoParaBR(v.previsao)}.` : ''} Avisaremos quando estiver pronto!`,
-                NO_LAB: `Olá, ${nome}! Seus óculos (OS nº ${v.id}) já estão no laboratório.${v.previsao ? ` Previsão de entrega: ${isoParaBR(v.previsao)}.` : ''}`,
-                PRONTO: `Olá, ${nome}! Seus óculos estão prontos para retirada na Ótica Estações MZ (OS nº ${v.id}). Estamos te esperando!`,
-                ENTREGUE: `Olá, ${nome}! Obrigado por escolher a Ótica Estações MZ. Qualquer ajuste nos seus óculos (OS nº ${v.id}), é só chamar!`,
-                CANCELADA: `Olá, ${nome}! Sobre a sua OS nº ${v.id} na Ótica Estações MZ:`
+                FATURADO: `Olá, ${nome}! Obrigado pela compra na Ótica Estações MZ.\nPedido nº ${v.id} · ${brl(v.valorTotal)} (${v.formaPagto})\n${itens}`,
+                AGUARDANDO_LAB: `Olá, ${nome}! Recebemos seu pedido nº ${v.id} na Ótica Estações MZ (${brl(v.valorTotal)}).\n${itens}${v.previsao ? `\nPrevisão de entrega: ${isoParaBR(v.previsao)}.` : ''} Avisaremos quando estiver pronto!`,
+                NO_LAB: `Olá, ${nome}! Seus óculos (pedido nº ${v.id}) já estão no laboratório.${v.previsao ? ` Previsão de entrega: ${isoParaBR(v.previsao)}.` : ''}`,
+                PRONTO: `Olá, ${nome}! Seus óculos estão prontos para retirada na Ótica Estações MZ (pedido nº ${v.id}). Estamos te esperando!`,
+                ENTREGUE: `Olá, ${nome}! Obrigado por escolher a Ótica Estações MZ. Qualquer ajuste nos seus óculos (pedido nº ${v.id}), é só chamar!`,
+                CANCELADA: `Olá, ${nome}! Sobre o seu pedido nº ${v.id} na Ótica Estações MZ:`
             };
-            window.open(`https://wa.me/${tel}?text=${encodeURIComponent(textos[v.osStatus] || textos.PRONTO)}`, '_blank', 'noopener');
-        }
-
-        // Impressão: via da loja + canhoto do cliente com assinatura
-        function imprimirOS(idVenda) {
-            const v = vendas.find(item => Number(item.id) === Number(idVenda));
-            if (!v) return;
-            const e = escHtml, p = v.prescricao || {};
-            const itens = (v.itens || []).map(i => `<tr><td>${e(i.nome)}</td><td>${Number(i.qtd) || 0}</td><td>${brl(i.venda)}</td><td>${brl(i.subtotal)}</td></tr>`).join('');
-            const cab = via => `<div class="cab"><div><b>Ótica Estações MZ</b><br><small>Ordem de Serviço · ${via}</small></div><div class="num">OS nº ${Number(v.id)}</div></div>`;
-            const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>OS ${Number(v.id)} - Ótica Estações MZ</title><style>
-                *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif} body{margin:18px;color:#111;font-size:12px}
-                .cab{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:8px} .cab b{font-size:16px}
-                .num{font-size:18px;font-weight:bold} table{width:100%;border-collapse:collapse;margin:6px 0} td,th{border:1px solid #999;padding:4px 6px;text-align:left}
-                th{background:#eee} .g{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-bottom:6px} .tot{text-align:right;font-size:14px;font-weight:bold}
-                .ass{margin-top:28px;display:flex;gap:30px} .ass div{flex:1;border-top:1px solid #111;padding-top:3px;text-align:center}
-                .corte{border-top:1px dashed #666;margin:18px 0;text-align:center;color:#666;font-size:10px} @media print{body{margin:8mm}}
-            </style></head><body>
-                ${cab('Via da loja')}
-                <div class="g"><div><b>Cliente:</b> ${e(v.clienteNome)}</div><div><b>CPF:</b> ${e(v.clienteCpf || '-')}</div>
-                <div><b>Telefone:</b> ${e(v.clienteTel || '-')}</div><div><b>Emissão:</b> ${e(v.criadoEm ? dataHoraBR(v.criadoEm) : v.data)}</div>
-                <div><b>Laboratório:</b> ${e(v.laboratorio || '-')}</div><div><b>Previsão:</b> ${v.previsao ? isoParaBR(v.previsao) : '-'}</div>
-                <div><b>Vendedor:</b> ${e(v.vendedor || '-')}</div><div><b>Pagamento:</b> ${e(v.formaPagto || '-')}</div></div>
-                <table><tr><th></th><th>Esférico</th><th>Cilíndrico</th><th>Eixo</th><th>Adição</th></tr>
-                <tr><th>OD</th><td>${e(p.od_sph || '')}</td><td>${e(p.od_cyl || '')}</td><td>${e(p.od_axis || '')}°</td><td rowspan="2">${e(p.add || '')}</td></tr>
-                <tr><th>OE</th><td>${e(p.oe_sph || '')}</td><td>${e(p.oe_cyl || '')}</td><td>${e(p.oe_axis || '')}°</td></tr></table>
-                <div><b>Tipo:</b> ${e(p.tipo || '-')} · <b>Profissional:</b> ${e(p.prof || '-')}</div>
-                ${v.osObs ? `<div><b>Observação:</b> ${e(v.osObs)}</div>` : ''}
-                <table><tr><th>Produto</th><th>Qtd</th><th>Unit.</th><th>Subtotal</th></tr>${itens}</table>
-                <div class="tot">Total: ${brl(v.valorTotal)}</div>
-                <div class="corte">✂ - - - - - - - - - - - - recorte aqui - - - - - - - - - - - -</div>
-                ${cab('Protocolo do cliente')}
-                <div class="g"><div><b>Cliente:</b> ${e(v.clienteNome)}</div><div><b>Previsão de entrega:</b> ${v.previsao ? isoParaBR(v.previsao) : '-'}</div>
-                <div><b>Total:</b> ${brl(v.valorTotal)}</div><div><b>Pagamento:</b> ${e(v.formaPagto || '-')}</div></div>
-                <p>Apresente este protocolo para retirar seus óculos. Dúvidas: fale com a loja pelo WhatsApp.</p>
-                <div class="ass"><div>Assinatura do cliente</div><div>Ótica Estações MZ</div></div>
-                <script>window.onload = () => setTimeout(() => window.print(), 300);<\/script>
-            </body></html>`;
-            const janela = window.open('', '_blank');
-            if (!janela) { showToast('O navegador bloqueou a janela de impressão. Permita pop-ups para este site.', 'warning'); return; }
-            janela.document.open(); janela.document.write(html); janela.document.close();
+            window.open(`https://wa.me/${tel}?text=${encodeURIComponent(textos[situacaoPedido(v)] || textos.PRONTO)}`, '_blank', 'noopener');
         }
 
         // ================= BUSCA DE CEP (REUTILIZÁVEL PARA CLIENTES E FORNECEDORES) =================
@@ -3954,7 +3977,7 @@
                 cliente_telefone: v.clienteTel || null, itens: v.itens || [], prescricao: v.prescricao || null,
                 valor_total: Number(v.valorTotal) || 0, forma_pagto: v.formaPagto || null, vendedor: v.vendedor || null,
                 os_status: v.osStatus || 'ENTREGUE', laboratorio: v.laboratorio || null, previsao_entrega: v.previsao || null,
-                os_obs: v.osObs || null, historico: v.historico || []
+                os_obs: v.osObs || null, historico: v.historico || [], desconto: Number(v.desconto) || 0
             };
         }
         function linhaParaVenda(l) {
@@ -3965,7 +3988,7 @@
                 clienteTel: l.cliente_telefone || '', itens: Array.isArray(l.itens) ? l.itens : [], prescricao: l.prescricao || null,
                 valorTotal: Number(l.valor_total) || 0, formaPagto: l.forma_pagto || '', vendedor: l.vendedor || '',
                 osStatus: l.os_status || 'ENTREGUE', laboratorio: l.laboratorio || '', previsao: l.previsao_entrega || '',
-                osObs: l.os_obs || '', historico: Array.isArray(l.historico) ? l.historico : []
+                osObs: l.os_obs || '', historico: Array.isArray(l.historico) ? l.historico : [], desconto: Number(l.desconto) || 0
             };
         }
 

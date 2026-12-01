@@ -42,7 +42,8 @@ create table if not exists public.vendas (
   cliente_telefone text,
   itens            jsonb not null default '[]'::jsonb,
   prescricao       jsonb,
-  valor_total      numeric(10,2) not null default 0,
+  valor_total      numeric(10,2) not null default 0,     -- total já com desconto
+  desconto         numeric(10,2) not null default 0,
   forma_pagto      text,
   vendedor         text,
   os_status        text not null default 'AGUARDANDO_LAB'
@@ -52,6 +53,8 @@ create table if not exists public.vendas (
   os_obs           text,
   historico        jsonb not null default '[]'::jsonb    -- [{status, em, por}]
 );
+-- itens: [{cod_barras, nome, venda, qtd, subtotal, entrega: IMEDIATA|FUTURA, baixado}]
+alter table public.vendas add column if not exists desconto numeric(10,2) not null default 0;   -- para quem já tinha rodado este arquivo
 create index if not exists vendas_status_idx  on public.vendas (os_status, previsao_entrega);
 create index if not exists vendas_cliente_idx on public.vendas (cliente_id);
 
