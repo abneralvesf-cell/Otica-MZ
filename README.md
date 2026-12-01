@@ -4,7 +4,8 @@
 |---|---|
 | `index.html` | Loja online (catálogo, carrinho, Pix, pedidos) |
 | `painel.html` | Painel interno da ótica (clientes, produtos, vendas/OS, pedidos do site) |
-| `supabase/4-seguranca-painel.sql` | Cargos dos funcionários e regras de segurança do banco |
+| `supabase/1-instalar-banco.sql` | Cria tabelas, função de pedido e regras de segurança (rodar 1 vez) |
+| `supabase/2-cargos-funcionarios.sql` | Define o cargo de cada funcionário do painel |
 
 Os dois usam o mesmo banco no **Supabase**: o que o painel cadastra aparece na loja, e os pedidos da loja aparecem no painel.
 
@@ -24,10 +25,11 @@ E no rodapé, troque “Endereço da loja aqui, Cidade/UF”.
 
 ## Segurança do painel
 - O login é conferido **só no Supabase**. Não há senha escrita no código.
-- Crie os usuários em *Authentication → Users*, **desligue o cadastro aberto** (*Allow new users to sign up*) e rode `supabase/4-seguranca-painel.sql` para definir o cargo de cada um.
+- No SQL Editor do Supabase, rode `supabase/1-instalar-banco.sql`.
+- Crie os usuários em *Authentication → Users* (marque *Auto Confirm User*), **desligue o cadastro aberto** (*Allow new users to sign up*) e rode `supabase/2-cargos-funcionarios.sql`.
 - Quem não tiver cargo não entra no painel.
 - A chave `anon` que aparece no código é pública por natureza; quem protege os dados são as regras (RLS) do banco. Nunca coloque a chave `service_role` em nenhum arquivo.
 
 ## Limitações conhecidas
 - Clientes, vendas/OS, funcionários e fornecedores ficam salvos **no navegador** do computador do painel (localStorage). Limpar o navegador ou trocar de computador perde esses dados. O próximo passo é levá-los para tabelas no Supabase.
-- Pedidos do site não dão baixa automática no estoque do painel, a menos que a função `criar_pedido` faça isso no banco.
+- Pedidos do site não dão baixa automática no estoque; a equipe ajusta no painel ao confirmar o pedido.

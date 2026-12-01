@@ -1082,7 +1082,7 @@
             <form onsubmit="salvarFuncionario(event)">
                 <div class="form-group"><label>Nome Completo:</label><input type="text" id="f_nome" placeholder="Ex: Maria Oliveira" required></div>
                 <div class="form-group"><label>E-mail de Acesso (Login):</label><input type="email" id="f_email" placeholder="maria@oticamuniz.com" required></div>
-                <p style="font-size:0.78rem; color:var(--text-muted); text-align:left; margin-bottom:0.85rem; line-height:1.45;">A senha <strong>não</strong> é cadastrada aqui. Crie o usuário no Supabase em <em>Authentication &gt; Users &gt; Add user</em>, com este mesmo e-mail, e defina o cargo com o arquivo <em>4-seguranca-painel.sql</em>.</p>
+                <p style="font-size:0.78rem; color:var(--text-muted); text-align:left; margin-bottom:0.85rem; line-height:1.45;">A senha <strong>não</strong> é cadastrada aqui. Crie o usuário no Supabase em <em>Authentication &gt; Users &gt; Add user</em>, com este mesmo e-mail, e defina o cargo com o arquivo <em>2-cargos-funcionarios.sql</em>.</p>
                 <div class="form-group"><label>Cargo / Perfil RBAC:</label><select id="f_cargo"><option value="ADMINISTRADOR">Administrador</option><option value="VENDEDOR">Vendedor</option><option value="OPTOMETRISTA">Optometrista</option></select></div>
                 <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
                     <button type="button" class="btn btn-secondary" onclick="fecharModais()">Cancelar</button>
@@ -1405,7 +1405,7 @@
     <script>
         // FUNCIONÁRIOS: só nome, e-mail e cargo. NENHUMA senha fica no código.
         // As senhas ficam no Supabase (Authentication > Users). O cargo oficial fica no
-        // "app_metadata" do usuário (veja o arquivo supabase/4-seguranca-painel.sql);
+        // "app_metadata" do usuário (veja o arquivo supabase/2-cargos-funcionarios.sql);
         // esta lista serve de reserva para quem ainda não tem cargo lá.
         let funcionarios = [
             { id: 1001, nome: 'Carlos Andrade', email: 'admin@oticamuniz.com', cargo: 'ADMINISTRADOR' },
