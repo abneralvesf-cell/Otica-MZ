@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ótica Muniz — Armações, Óculos de Sol e Lentes</title>
-<meta name="description" content="Ótica Muniz: armações, óculos de sol, lentes de grau e de contato. Monte seu carrinho, pague no Pix ou no cartão e retire na loja ou receba em casa.">
+<title>Ótica Estações MZ — Armações, Óculos de Sol e Lentes</title>
+<meta name="description" content="Ótica Estações MZ: armações, óculos de sol, lentes de grau e de contato. Monte seu carrinho, pague no Pix ou no cartão e retire na loja ou receba em casa.">
 <meta name="theme-color" content="#09101d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -468,9 +468,9 @@
 
 <header class="topo" id="topo">
   <div class="container">
-    <a href="#" class="marca" aria-label="Ótica Muniz, início">
+    <a href="#" class="marca" aria-label="Ótica Estações MZ, início">
       <svg viewBox="0 0 40 40" fill="none" stroke-width="2.4" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#00f2fe"/><stop offset="1" stop-color="#4facfe"/></linearGradient></defs><g stroke="url(#lg)"><circle cx="11" cy="23" r="7"/><circle cx="29" cy="23" r="7"/><path d="M18 22c1.2-1.4 2.6-1.4 4 0M4 22l2.5-9M36 22l-2.5-9"/></g></svg>
-      <div><strong>Ótica Muniz</strong><span>Neuro Vision</span></div>
+      <div><strong>Ótica Estações MZ</strong><span>Neuro Vision</span></div>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#categorias">Categorias</a>
@@ -599,7 +599,7 @@
 <footer id="contato">
   <div class="container">
     <div>
-      <h4>Ótica Muniz</h4>
+      <h4>Ótica Estações MZ</h4>
       <p id="endereco-loja">Endereço da loja aqui, Cidade/UF</p>
     </div>
     <div>
@@ -610,7 +610,7 @@
       <h4>Fale com a gente</h4>
       <p><a data-zap="Olá! Vim pelo site." target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
-    <p class="copy"><span>© <span id="ano"></span> Ótica Muniz. Preços e disponibilidade sujeitos a alteração.</span><span>Fotos ilustrativas: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></p>
+    <p class="copy"><span>© <span id="ano"></span> Ótica Estações MZ. Preços e disponibilidade sujeitos a alteração.</span><span>Fotos ilustrativas: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></p>
   </div>
 </footer>
 
@@ -658,7 +658,7 @@ const CONFIG = {
 
   // Dados do Pix (o QR Code é gerado com o valor do pedido)
   PIX_CHAVE: '',                    // CPF, CNPJ, e-mail, telefone (+5511...) ou chave aleatória
-  PIX_NOME: 'OTICA MUNIZ',          // nome do recebedor (até 25 letras, sem acento)
+  PIX_NOME: 'OTICA ESTACOES MZ',        // nome do recebedor (até 25 letras, sem acento)
   PIX_CIDADE: 'SAO PAULO'           // cidade do recebedor (até 15 letras, sem acento)
 };
 
@@ -1204,7 +1204,7 @@ function mensagemPedido(ped) {
   if (d.p_forma_pagto === 'CREDITO' && ped.parcelas > 1) pagto += ` em ${ped.parcelas}x`;
   if (d.p_forma_pagto === 'DINHEIRO' && d.p_troco_para) pagto += ` (troco para ${dinheiro(d.p_troco_para)})`;
   return [
-    `*Pedido nº ${ped.id} — Ótica Muniz*`,
+    `*Pedido nº ${ped.id} — Ótica Estações MZ*`,
     '', ...linhas, '',
     `Subtotal: ${dinheiro(ped.subtotal)}`,
     Number(ped.desconto) ? `Desconto Pix: − ${dinheiro(ped.desconto)}` : null,

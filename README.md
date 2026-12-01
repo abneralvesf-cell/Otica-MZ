@@ -1,4 +1,4 @@
-# Ótica Muniz — Loja online + Painel Neuro Vision
+# Ótica Estações MZ — Loja online + Painel Neuro Vision
 
 | Arquivo | O que é |
 |---|---|

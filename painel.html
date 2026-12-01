@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ótica Muniz - Neuro Vision System</title>
+    <title>Ótica Estações MZ - Neuro Vision System</title>
     <meta name="robots" content="noindex, nofollow">
     <!-- FontAwesome Icons -->
     <style>
@@ -430,7 +430,7 @@
                     <path d="M58 18l4-12"/>
                 </svg>
             </div>
-            <h2>Ótica Muniz</h2>
+            <h2>Ótica Estações MZ</h2>
             <p class="subtitle">Neuro Vision System • Autenticação de Usuário</p>
 
             <div id="login-form" onkeydown="if(event.key==='Enter') executarLoginManual(event)">
@@ -478,7 +478,7 @@
         <header>
             <div class="logo-area">
                 <i class="fa-solid fa-glasses"></i>
-                <span>Ótica Muniz | <small style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">Neuro Vision System</small></span>
+                <span>Ótica Estações MZ | <small style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">Neuro Vision System</small></span>
             </div>
             <div class="user-profile">
                 <div class="user-info-box">
@@ -2059,7 +2059,7 @@
                 'Código': c.id, 'Nome': c.nome, 'Apelido': c.apelido || '', 'CPF': c.cpf, 'Telefone': c.tel, 'E-mail': c.email,
                 'Endereço': c.endereco, 'Bairro': c.bairro || '', 'Cidade': c.cidade || '',
                 'Status': c.ativo === false ? 'Inativo' : 'Ativo', 'Data de Cadastro': isoParaBR(c.dataCadastro)
-            })), 'clientes_otica_muniz', 'Clientes');
+            })), 'clientes_otica_estacoes_mz', 'Clientes');
             logSQL(`SELECT * FROM CLIENTE; -- ${lista.length} registro(s) exportado(s)`);
             showToast(`${lista.length} cliente(s) exportado(s)!`);
         }
@@ -2074,7 +2074,7 @@
                 'OD SPH': v.prescricao.od_sph, 'OD CYL': v.prescricao.od_cyl, 'OD Eixo': v.prescricao.od_axis,
                 'OE SPH': v.prescricao.oe_sph, 'OE CYL': v.prescricao.oe_cyl, 'OE Eixo': v.prescricao.oe_axis,
                 'ADD': v.prescricao.add
-            })), 'receitas_otica_muniz', 'Receitas');
+            })), 'receitas_otica_estacoes_mz', 'Receitas');
             logSQL(`SELECT * FROM PRESCRICAO_OPTICA; -- ${receitas.length} receita(s) exportada(s)`);
             showToast(`${receitas.length} receita(s) exportada(s)!`);
         }
@@ -3170,7 +3170,7 @@
         function baixarModeloProdutosTxt() {
             fecharMenusDropdown();
             const conteudo = [
-                '# Modelo de importação de produtos - Ótica Muniz',
+                '# Modelo de importação de produtos - Ótica Estações MZ',
                 '# Formato: CodigoBarras|Nome|Marca|Categoria|PrecoVenda|QtdEstoque',
                 '# Opcional no final: |Referencia|Subgrupo|Cor|Tamanho|Formato|CNPJFornecedor',
                 '# Categorias: ARMACAO, LENTE_GRAU, LENTE_CONTATO, OCULOS_SOL',
@@ -3679,7 +3679,7 @@
                 if (p.pagto === 'CREDITO' && p.parcelas > 1) pagto += ` ${p.parcelas}x`;
                 if (p.pagto === 'DINHEIRO' && p.troco) pagto += `<br><small style="color:var(--text-muted)">troco p/ ${brl(p.troco)}</small>`;
                 const tel = p.tel.replace(/\D/g, '');
-                const zap = tel ? `https://wa.me/55${tel.replace(/^55(?=\d{10,11}$)/, '')}?text=${encodeURIComponent(`Olá, ${p.nome || ''}! Aqui é da Ótica Muniz. Recebemos seu pedido nº ${p.id} (${brl(p.total)}).`)}` : '';
+                const zap = tel ? `https://wa.me/55${tel.replace(/^55(?=\d{10,11}$)/, '')}?text=${encodeURIComponent(`Olá, ${p.nome || ''}! Aqui é da Ótica Estações MZ. Recebemos seu pedido nº ${p.id} (${brl(p.total)}).`)}` : '';
                 const botoes = !podeMudar ? '' : {
                     NOVO:     `<button class="btn btn-cyan btn-sm" onclick="mudarSituacaoPedido(${jsArg(p.id)},'PAGO')"><i class="fa-solid fa-check"></i> Pago</button>
                                <button class="btn btn-danger btn-sm" onclick="mudarSituacaoPedido(${jsArg(p.id)},'CANCELADO')"><i class="fa-solid fa-xmark"></i></button>`,
