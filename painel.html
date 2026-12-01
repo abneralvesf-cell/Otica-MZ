@@ -407,6 +407,24 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
+        /* ORDENS DE SERVIÇO (OS) */
+        .os-status { border-radius: 12px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; border: 1px solid; white-space: nowrap; display: inline-block; }
+        .os-AGUARDANDO_LAB { color: var(--warning); background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.35); }
+        .os-NO_LAB { color: var(--accent-blue); background: rgba(79,172,254,.12); border-color: rgba(79,172,254,.35); }
+        .os-PRONTO { color: var(--success); background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); }
+        .os-ENTREGUE { color: var(--text-muted); background: rgba(148,163,184,.1); border-color: rgba(148,163,184,.3); }
+        .os-CANCELADA { color: var(--danger); background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.3); }
+        .os-atrasada { color: var(--danger); font-weight: 700; }
+        .os-acoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+        .os-busca { background: #09101d; border: 1px solid var(--border); color: white; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; min-width: 260px; }
+        .os-busca:focus { outline: none; border-color: var(--accent-cyan); }
+        .os-linha-tempo { list-style: none; margin: 0; padding: 0; font-size: 0.8rem; }
+        .os-linha-tempo li { padding: 4px 0 4px 16px; border-left: 2px solid var(--border); position: relative; color: var(--text-muted); }
+        .os-linha-tempo li::before { content: ''; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan); }
+        .os-linha-tempo li b { color: var(--text-main); }
+        .os-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 600px) { .os-grid { grid-template-columns: 1fr; } }
+
         /* REGRAS DE PERMISSÃO RBAC */
         .rbac-disabled { opacity: 0.4; cursor: not-allowed !important; pointer-events: none; }
         .rbac-hidden { display: none !important; }
@@ -831,31 +849,49 @@
                     </div>
                 </div>
 
-                <!-- ================= PAGE 4: VENDAS ================= -->
+                <!-- ================= PAGE 4: VENDAS & ORDENS DE SERVIÇO ================= -->
                 <div id="page-vendas" class="tab-content">
                     <div class="page-title">
-                        <span>Módulo de Vendas & Ordens de Serviço (OS)</span>
-                        <button class="btn btn-cyan btn-rbac-add-venda" onclick="abrirModalNovaVenda()"><i class="fa-solid fa-cart-plus"></i> Nova Venda / Emitir OS</button>
+                        <span class="page-title-lg"><i class="fa-solid fa-glasses"></i> Vendas & Ordens de Serviço</span>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-secondary" onclick="atualizarDoBanco(true)"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+                            <button class="btn btn-cyan btn-rbac-add-venda" onclick="abrirModalNovaVenda()"><i class="fa-solid fa-cart-plus"></i> Nova Venda / Emitir OS</button>
+                        </div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-receipt text-cyan"></i> Vendas Realizadas</h4><h2 id="kpi-qtd-vendas" style="color:var(--accent-cyan); font-size: 2rem;">0</h2></div>
-                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-sack-dollar"></i> Faturamento Total</h4><h2 id="kpi-faturamento" style="color:var(--success); font-size: 2rem;">R$ 0,00</h2></div>
-                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-glasses"></i> OS / Óculos Emitidos</h4><h2 id="kpi-os-emitidas" style="color:var(--accent-cyan); font-size: 2rem;">0</h2></div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-clock-rotate-left"></i> OS em aberto</h4><h2 id="kpi-os-abertas" style="color:var(--accent-cyan); font-size: 2rem;">0</h2></div>
+                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-circle-check"></i> Prontas p/ retirada</h4><h2 id="kpi-os-prontas" style="color:var(--success); font-size: 2rem;">0</h2></div>
+                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-triangle-exclamation"></i> Atrasadas</h4><h2 id="kpi-os-atrasadas" style="color:var(--danger); font-size: 2rem;">0</h2></div>
+                        <div class="detail-box"><h4 style="border:none;"><i class="fa-solid fa-sack-dollar"></i> Vendido no mês</h4><h2 id="kpi-faturamento" style="color:var(--success); font-size: 1.6rem;">R$ 0,00</h2></div>
                     </div>
 
                     <div class="table-container">
-                        <h4>Histórico de Ordens de Serviço e Vendas</h4>
+                        <h4>
+                            <span>Ordens de serviço <small id="os-contagem" style="color:var(--text-muted); font-weight:normal;"></small></span>
+                            <span class="ped-filtros" id="os-filtros">
+                                <input type="search" class="os-busca" id="os_busca" placeholder="Buscar cliente, CPF ou nº da OS" oninput="osBusca = this.value; renderVendas()">
+                                <button data-f="ABERTAS" class="ativo">Em aberto</button>
+                                <button data-f="AGUARDANDO_LAB">Aguardando lab</button>
+                                <button data-f="NO_LAB">No laboratório</button>
+                                <button data-f="PRONTO">Prontas</button>
+                                <button data-f="ATRASADAS">Atrasadas</button>
+                                <button data-f="ENTREGUE">Entregues</button>
+                                <button data-f="CANCELADA">Canceladas</button>
+                                <button data-f="TODAS">Todas</button>
+                            </span>
+                        </h4>
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Nº Venda / OS</th>
+                                    <th>Nº OS</th>
                                     <th>Data</th>
                                     <th>Cliente</th>
-                                    <th>Itens Vendidos</th>
-                                    <th>Grau OD / OE</th>
-                                    <th>Valor Total</th>
-                                    <th>Forma Pagto</th>
+                                    <th>Itens</th>
+                                    <th>Laboratório</th>
+                                    <th>Previsão</th>
+                                    <th>Situação</th>
+                                    <th>Total</th>
                                     <th>Ações</th>
                                 </tr>
                             </thead>
@@ -1247,7 +1283,36 @@
                     </table>
                 </div>
 
-                <!-- ETAPA 4: PAGAMENTO E TOTAL -->
+                <!-- ETAPA 4: ORDEM DE SERVIÇO / LABORATÓRIO -->
+                <div style="background: rgba(0, 242, 254, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; text-align: left;">
+                    <h4 style="color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 0.6rem;"><i class="fa-solid fa-clock-rotate-left"></i> 4. Ordem de Serviço</h4>
+                    <div class="os-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Situação inicial:</label>
+                            <select id="venda_os_status" onchange="document.getElementById('venda_os_lab_campos').style.display = this.value === 'ENTREGUE' ? 'none' : ''">
+                                <option value="AGUARDANDO_LAB">Vai para o laboratório</option>
+                                <option value="ENTREGUE">Entregue na hora (sem laboratório)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Observação da OS (opcional):</label>
+                            <input type="text" id="venda_os_obs" maxlength="300" placeholder="Ex.: lente antirreflexo, ajustar plaquetas">
+                        </div>
+                    </div>
+                    <div class="os-grid" id="venda_os_lab_campos" style="margin-top:10px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Laboratório:</label>
+                            <input type="text" id="venda_os_lab" list="dl_laboratorios" maxlength="80" placeholder="Nome do laboratório">
+                            <datalist id="dl_laboratorios"></datalist>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Previsão de entrega:</label>
+                            <input type="date" id="venda_os_previsao" style="color-scheme: dark;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 5: PAGAMENTO E TOTAL -->
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; background: #050a12; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
                     <div class="form-group" style="margin-bottom:0; text-align: left;">
                         <label>Forma de Pagamento:</label>
@@ -1272,38 +1337,40 @@
         </div>
     </div>
 
-    <!-- MODAL DETALHES DA VENDA / IMPRESSÃO DE OS -->
+    <!-- MODAL DETALHES DA OS -->
     <div class="modal-bg" id="modalDetalhesVenda">
-        <div class="modal" style="max-width: 600px; text-align: left;">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 1rem;">
-                <h3 style="margin:0;"><i class="fa-solid fa-receipt"></i> Detalhes da Ordem de Serviço <span id="det_venda_id" style="color:var(--accent-cyan);">#0</span></h3>
-                <span class="badge-cyan" id="det_venda_status">CONCLUÍDA</span>
+        <div class="modal" style="max-width: 640px; text-align: left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 1rem; gap:10px; flex-wrap:wrap;">
+                <h3 style="margin:0;"><i class="fa-solid fa-receipt"></i> Ordem de Serviço <span id="det_venda_id" style="color:var(--accent-cyan);">#0</span></h3>
+                <span class="os-status" id="det_venda_status">-</span>
             </div>
-            
-            <p style="font-size:0.85rem; margin-bottom: 4px;">📅 <strong>Data da Emissão:</strong> <span id="det_venda_data">-</span></p>
-            <p style="font-size:0.85rem; margin-bottom: 4px;">👤 <strong>Cliente:</strong> <span id="det_venda_cliente">-</span></p>
-            <p style="font-size:0.85rem; margin-bottom: 1rem;">💳 <strong>Pagamento:</strong> <span id="det_venda_pagto">-</span></p>
+            <div class="os-grid" style="font-size:0.85rem; margin-bottom: 1rem;">
+                <div>📅 <strong>Emissão:</strong> <span id="det_venda_data">-</span></div>
+                <div>💳 <strong>Pagamento:</strong> <span id="det_venda_pagto">-</span></div>
+                <div style="grid-column: 1 / -1;">👤 <strong>Cliente:</strong> <span id="det_venda_cliente">-</span></div>
+                <div>🔬 <strong>Laboratório:</strong> <span id="det_os_lab">-</span></div>
+                <div>⏰ <strong>Previsão:</strong> <span id="det_os_previsao">-</span></div>
+                <div style="grid-column: 1 / -1;">📝 <strong>Observação:</strong> <span id="det_os_obs">-</span></div>
+                <div style="grid-column: 1 / -1;">🧑‍💼 <strong>Vendedor:</strong> <span id="det_os_vendedor">-</span></div>
+            </div>
 
             <div style="background:#050a12; padding:0.75rem; border-radius:6px; border:1px solid var(--border); margin-bottom: 1rem;">
-                <h5 style="color:var(--accent-cyan); font-size:0.82rem; margin-bottom:6px;"><i class="fa-solid fa-eye"></i> Grau da Receita Cadastrada:</h5>
+                <h5 style="color:var(--accent-cyan); font-size:0.82rem; margin-bottom:6px;"><i class="fa-solid fa-eye"></i> Receita:</h5>
                 <div id="det_venda_grau" style="font-size:0.8rem; color:var(--text-main);"></div>
             </div>
 
-            <h5 style="color:white; font-size:0.85rem; margin-bottom:6px;">Produtos da Venda:</h5>
-            <table style="font-size:0.8rem; margin-bottom:1rem;">
-                <thead>
-                    <tr><th>Produto</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th></tr>
-                </thead>
+            <table style="font-size:0.8rem; margin-bottom:0.75rem;">
+                <thead><tr><th>Produto</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th></tr></thead>
                 <tbody id="det_venda_itens_tb"></tbody>
             </table>
-
             <div style="text-align:right; font-size:1.1rem; color:var(--success); font-weight:bold; margin-bottom: 1rem;">
-                Total Pago: <span id="det_venda_total">R$ 0,00</span>
+                Total: <span id="det_venda_total">R$ 0,00</span>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:10px;">
-                <button type="button" class="btn btn-secondary" onclick="fecharModais()">Fechar</button>
-            </div>
+            <h5 style="color:white; font-size:0.85rem; margin-bottom:6px;">Andamento</h5>
+            <ul class="os-linha-tempo" id="det_os_historico" style="margin-bottom: 1rem;"></ul>
+
+            <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;" id="det_os_acoes"></div>
         </div>
     </div>
 
@@ -1513,6 +1580,7 @@
 
         fornecedores = carregarLocal(CHAVE_BD_FORNECEDORES) || fornecedores;
         vendas = carregarLocal(CHAVE_BD_VENDAS) || vendas;
+        vendas.forEach(v => { if (!v.osStatus) v.osStatus = 'ENTREGUE'; if (!Array.isArray(v.historico)) v.historico = []; });
         const salvarFornecedoresBD = () => salvarLocal(CHAVE_BD_FORNECEDORES, fornecedores);
         const salvarVendasBD = () => salvarLocal(CHAVE_BD_VENDAS, vendas);
 
@@ -1714,6 +1782,7 @@
             document.querySelectorAll('aside button').forEach(el => el.classList.remove('active'));
             document.getElementById(`page-${tabId}`).classList.add('active');
             btn.classList.add('active');
+            if (tabId === 'vendas' || tabId === 'clientes') atualizarDoBanco(false);
         }
 
         function showSubTab(subId, btn) {
@@ -1931,10 +2000,15 @@
             if (c) solicitarExclusao('cliente', id, c.nome);
         }
 
-        function alternarStatusCliente(id) {
+        async function alternarStatusCliente(id) {
             if (!verificarPermissaoAcao('EDIT_CLIENTE')) return;
             const c = clientes.find(item => item.id === id);
             if (!c) return;
+            try {
+                if (bancoOnlineOk()) await sbAtualizar('clientes', id, { ativo: c.ativo === false });
+            } catch (err) {
+                console.error(err); showToast('Não foi possível salvar no banco online. Tente de novo.', 'danger'); return;
+            }
             c.ativo = c.ativo === false;
             salvarClientesBD();
             logSQL(`UPDATE CLIENTE SET ATIVO = '${c.ativo ? 'S' : 'N'}' WHERE ID_CLIENTE = ${id}; COMMIT;`);
@@ -1983,7 +2057,7 @@
             }
 
             const reader = new FileReader();
-            reader.onload = evt => {
+            reader.onload = async evt => {
                 let linhas;
                 try {
                     const wb = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
@@ -2005,13 +2079,14 @@
                 };
 
                 let importados = 0, duplicados = 0, invalidos = 0;
+                const novosImportados = [];
                 logSQL(`-- INICIANDO IMPORTAÇÃO DE CLIENTES VIA ARQUIVO '${file.name}' --`);
 
                 linhas.forEach(l => {
                     const nome = campo(l, 'nome', 'nome completo');
                     if (!nome) { invalidos++; return; }
                     const cpf = campo(l, 'cpf', 'documento');
-                    if (cpf && clientes.some(c => c.cpf.replace(/\D/g, '') === cpf.replace(/\D/g, ''))) { duplicados++; return; }
+                    if (cpf && clientes.some(c => String(c.cpf || '').replace(/\D/g, '') === cpf.replace(/\D/g, ''))) { duplicados++; return; }
 
                     const endereco = campo(l, 'endereco', 'endereco completo');
                     const extraido = extrairBairroCidade(endereco);
@@ -2029,11 +2104,28 @@
                         dataCadastro: isoLocal(new Date())
                     };
                     clientes.push(novo);
+                    novosImportados.push(novo);
                     importados++;
                     logSQL(`INSERT INTO CLIENTE (ID_CLIENTE, NOME_CLIENTE, APELIDO, CPF, TELEFONE, EMAIL, ENDERECO, BAIRRO, CIDADE, ATIVO, DATA_CADASTRO) VALUES (${novo.id}, ${sqlTxt(novo.nome)}, ${sqlTxt(novo.apelido)}, ${sqlTxt(novo.cpf)}, ${sqlTxt(novo.tel)}, ${sqlTxt(novo.email)}, ${sqlTxt(novo.endereco)}, ${sqlTxt(novo.bairro)}, ${sqlTxt(novo.cidade)}, 'S', TO_DATE('${novo.dataCadastro}', 'YYYY-MM-DD'));`);
                 });
 
                 logSQL(`-- IMPORTAÇÃO DE CLIENTES CONCLUÍDA: ${importados} inseridos, ${duplicados} duplicados, ${invalidos} inválidos. COMMIT; --`);
+
+                // Banco online: grava em lotes e troca os registros locais pelos do banco (com o código definitivo)
+                if (novosImportados.length && bancoOnlineOk()) {
+                    clientes = clientes.filter(c => !novosImportados.includes(c));
+                    try {
+                        for (let i = 0; i < novosImportados.length; i += 500) {
+                            const gravados = await sbInserir('clientes', novosImportados.slice(i, i + 500).map(clienteParaLinha));
+                            clientes.push(...gravados.map(linhaParaCliente));
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        showToast(/23505/.test(err.message) ? 'A planilha tem CPF repetido ou já cadastrado. Corrija e importe de novo.' : 'Não foi possível salvar os clientes no banco online.', 'danger');
+                        await atualizarDoBanco(true);
+                        return;
+                    }
+                }
 
                 if (importados > 0) {
                     salvarClientesBD();
@@ -2166,36 +2258,76 @@
         }
 
         // ================= MÓDULO DE VENDAS & ORDENS DE SERVIÇO (OS) =================
+        // Etapas: AGUARDANDO_LAB -> NO_LAB -> PRONTO -> ENTREGUE  (ou CANCELADA)
+        const OS_ETAPAS = { AGUARDANDO_LAB: 'Aguardando lab', NO_LAB: 'No laboratório', PRONTO: 'Pronto p/ retirada', ENTREGUE: 'Entregue', CANCELADA: 'Cancelada' };
+        const OS_PROXIMA = { AGUARDANDO_LAB: 'NO_LAB', NO_LAB: 'PRONTO', PRONTO: 'ENTREGUE' };
+        const OS_BOTAO = { AGUARDANDO_LAB: ['fa-truck', 'Enviar ao lab'], NO_LAB: ['fa-box', 'Marcar pronto'], PRONTO: ['fa-handshake', 'Entregar'] };
+        const OS_ABERTAS = ['AGUARDANDO_LAB', 'NO_LAB', 'PRONTO'];
+        let osFiltro = 'ABERTAS', osBusca = '';
+
+        const osAtrasada = v => ['AGUARDANDO_LAB', 'NO_LAB'].includes(v.osStatus) && v.previsao && v.previsao < isoLocal(new Date());
+        const dataHoraBR = iso => iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+
+        document.getElementById('os-filtros').addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b) return;
+            osFiltro = b.dataset.f;
+            document.querySelectorAll('#os-filtros button').forEach(x => x.classList.toggle('ativo', x === b));
+            renderVendas();
+        });
+
         function renderVendas() {
             const tbVendas = document.getElementById('tb-vendas');
             if (!tbVendas) return;
-            
-            tbVendas.innerHTML = '';
 
-            const totalFaturado = vendas.reduce((acc, v) => acc + Number(v.valorTotal), 0);
-            document.getElementById('kpi-qtd-vendas').textContent = vendas.length;
-            document.getElementById('kpi-faturamento').textContent = `R$ ${totalFaturado.toFixed(2)}`;
-            document.getElementById('kpi-os-emitidas').textContent = vendas.length;
+            const mes = isoLocal(new Date()).slice(0, 7);
+            const validas = vendas.filter(v => v.osStatus !== 'CANCELADA');
+            document.getElementById('kpi-os-abertas').textContent = vendas.filter(v => OS_ABERTAS.includes(v.osStatus)).length;
+            document.getElementById('kpi-os-prontas').textContent = vendas.filter(v => v.osStatus === 'PRONTO').length;
+            document.getElementById('kpi-os-atrasadas').textContent = vendas.filter(osAtrasada).length;
+            document.getElementById('kpi-faturamento').textContent = brl(validas.filter(v => brParaIso(v.data).slice(0, 7) === mes).reduce((a, v) => a + Number(v.valorTotal || 0), 0));
 
-            if (vendas.length === 0) {
-                tbVendas.innerHTML = '<tr><td colspan="8" style="text-align:center;">Nenhuma venda emitida até o momento.</td></tr>';
+            const termo = normTxt(osBusca), termoDig = osBusca.replace(/\D/g, '');
+            const lista = vendas.filter(v => {
+                if (osFiltro === 'ABERTAS' && !OS_ABERTAS.includes(v.osStatus)) return false;
+                if (osFiltro === 'ATRASADAS' && !osAtrasada(v)) return false;
+                if (!['ABERTAS', 'ATRASADAS', 'TODAS'].includes(osFiltro) && v.osStatus !== osFiltro) return false;
+                if (termo && !normTxt(v.clienteNome).includes(termo) && String(v.id) !== termoDig
+                    && !(termoDig.length >= 3 && String(v.clienteCpf || '').replace(/\D/g, '').includes(termoDig))) return false;
+                return true;
+            }).sort((a, b) => {
+                // em aberto: previsão mais próxima primeiro; demais: mais recentes primeiro
+                if (OS_ABERTAS.includes(a.osStatus) && OS_ABERTAS.includes(b.osStatus)) return String(a.previsao || '9999').localeCompare(String(b.previsao || '9999'));
+                return Number(b.id) - Number(a.id);
+            });
+            document.getElementById('os-contagem').textContent = `· ${lista.length} de ${vendas.length}`;
+
+            if (lista.length === 0) {
+                tbVendas.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:1.2rem;">${vendas.length ? 'Nenhuma OS nesta situação.' : 'Nenhuma venda emitida até o momento.'}</td></tr>`;
                 return;
             }
 
-            tbVendas.innerHTML = vendas.map(v => {
-                const resumoItens = v.itens.map(i => `${Number(i.qtd) || 0}x ${escHtml(i.nome)}`).join('<br>');
-                const grauResumo = v.prescricao ? `OD: ${escHtml(v.prescricao.od_sph || '0')} | OE: ${escHtml(v.prescricao.oe_sph || '0')}` : 'S/ Receita';
+            const podeMudar = usuarioLogado && ['ADMINISTRADOR', 'VENDEDOR'].includes(usuarioLogado.cargo);
+            tbVendas.innerHTML = lista.map(v => {
+                const id = Number(v.id) || 0;
+                const resumoItens = (v.itens || []).map(i => `${Number(i.qtd) || 0}x ${escHtml(i.nome)}`).join('<br>');
+                const atrasada = osAtrasada(v);
+                const prox = OS_PROXIMA[v.osStatus];
+                const botoes = [
+                    `<button class="btn btn-secondary btn-sm" title="Ver OS" onclick="visualizarVenda(${id})"><i class="fa-solid fa-eye"></i></button>`,
+                    prox && podeMudar ? `<button class="btn btn-cyan btn-sm" onclick="mudarEtapaOS(${id}, '${prox}')"><i class="fa-solid ${OS_BOTAO[v.osStatus][0]}"></i> ${OS_BOTAO[v.osStatus][1]}</button>` : '',
+                    v.osStatus === 'PRONTO' ? `<button class="btn btn-sm" style="background:#1faa59;color:#fff;" title="Avisar no WhatsApp" onclick="avisarClienteOS(${id})"><i class="fa-solid fa-whatsapp"></i> Avisar</button>` : '',
+                    `<button class="btn btn-secondary btn-sm" title="Imprimir OS" onclick="imprimirOS(${id})"><i class="fa-solid fa-file-lines"></i></button>`
+                ].join('');
                 return `<tr>
-                    <td><strong>#${Number(v.id) || 0}</strong></td>
+                    <td><strong>#${id}</strong></td>
                     <td>${escHtml(v.data)}</td>
-                    <td>${escHtml(v.clienteNome)}</td>
-                    <td style="font-size:0.8rem;">${resumoItens}</td>
-                    <td><span class="badge-cyan">${grauResumo}</span></td>
+                    <td style="text-align:left;">${escHtml(v.clienteNome)}</td>
+                    <td style="font-size:0.8rem; text-align:left;">${resumoItens}</td>
+                    <td>${escHtml(v.laboratorio || '-')}</td>
+                    <td class="${atrasada ? 'os-atrasada' : ''}">${v.previsao ? isoParaBR(v.previsao) : '-'}${atrasada ? '<br><small>atrasada</small>' : ''}</td>
+                    <td><span class="os-status os-${escHtml(v.osStatus)}">${OS_ETAPAS[v.osStatus] || escHtml(v.osStatus)}</span></td>
                     <td><strong style="color:var(--success);">${brl(v.valorTotal)}</strong></td>
-                    <td>${escHtml(v.formaPagto)}</td>
-                    <td>
-                        <button class="btn btn-cyan btn-sm" onclick="visualizarVenda(${Number(v.id) || 0})"><i class="fa-solid fa-eye"></i> Ver OS</button>
-                    </td>
+                    <td><div class="os-acoes">${botoes}</div></td>
                 </tr>`;
             }).join('');
         }
@@ -2204,7 +2336,17 @@
             if (!verificarPermissaoAcao('ADD_VENDA')) return;
 
             vendaItensTemporarios = [];
-            
+
+            // Campos da OS: previsão padrão de 7 dias e laboratórios já usados
+            const previsao = new Date(); previsao.setDate(previsao.getDate() + 7);
+            document.getElementById('venda_os_status').value = 'AGUARDANDO_LAB';
+            document.getElementById('venda_os_lab_campos').style.display = '';
+            document.getElementById('venda_os_previsao').value = isoLocal(previsao);
+            document.getElementById('venda_os_obs').value = '';
+            document.getElementById('venda_os_lab').value = '';
+            document.getElementById('dl_laboratorios').innerHTML = [...new Set(vendas.map(v => v.laboratorio).filter(Boolean))]
+                .map(l => `<option value="${escHtml(l)}"></option>`).join('');
+
             const searchInput = document.getElementById('venda_cliente_search');
             if (searchInput) searchInput.value = '';
             document.getElementById('venda_cliente_id').value = '';
@@ -2234,15 +2376,16 @@
             const cli = clientes.find(c => {
                 if (!val) return false;
                 const nomeLower = c.nome.toLowerCase();
-                const cpfClean = c.cpf.replace(/\D/g, '');
-                const fullText = `${nomeLower} - cpf: ${c.cpf.toLowerCase()}`;
+                const cpf = String(c.cpf || '');
+                const cpfClean = cpf.replace(/\D/g, '');
+                const fullText = `${nomeLower} - cpf: ${cpf.toLowerCase()}`;
                 
                 return nomeLower === val || 
-                       c.cpf.toLowerCase() === val || 
+                       cpf.toLowerCase() === val || 
                        fullText === val ||
                        (valClean.length >= 8 && cpfClean === valClean) ||
                        nomeLower.includes(val) ||
-                       c.cpf.includes(val);
+                       cpf.includes(val);
             });
 
             if (cli) {
@@ -2326,103 +2469,237 @@
             document.getElementById('venda_total_display').textContent = `R$ ${total.toFixed(2)}`;
         }
 
-        function finalizarVenda(e) {
+        let vendaEmAndamento = false;
+        async function finalizarVenda(e) {
             e.preventDefault();
             if (!verificarPermissaoAcao('ADD_VENDA')) return;
+            if (vendaEmAndamento) return;
 
             const cliId = parseInt(document.getElementById('venda_cliente_id').value);
             const cli = clientes.find(c => c.id === cliId);
+            if (!cli) { showToast('Selecione um cliente para finalizar a venda!', 'warning'); return; }
+            if (vendaItensTemporarios.length === 0) { showToast('Adicione pelo menos um produto ao pedido!', 'warning'); return; }
 
-            if (!cli) {
-                showToast('Selecione um cliente para finalizar a venda!', 'warning');
-                return;
-            }
-
-            if (vendaItensTemporarios.length === 0) {
-                showToast('Adicione pelo menos um produto ao pedido!', 'warning');
-                return;
-            }
+            const osStatus = document.getElementById('venda_os_status').value;
+            const vaiProLab = osStatus !== 'ENTREGUE';
+            const previsao = vaiProLab ? document.getElementById('venda_os_previsao').value : '';
+            if (vaiProLab && !previsao) { showToast('Informe a previsão de entrega da OS.', 'warning'); return; }
 
             const total = vendaItensTemporarios.reduce((acc, i) => acc + i.subtotal, 0);
             const formaPagtoSelect = document.getElementById('venda_forma_pagto');
-            const formaPagtoTexto = formaPagtoSelect.options[formaPagtoSelect.selectedIndex].text;
+            const agora = new Date().toISOString();
+            const quem = usuarioLogado ? usuarioLogado.nome : '';
+            const val = id => document.getElementById(id).value.trim();
 
-            const novaVenda = {
-                id: proximoId(vendas, 2000),
+            let novaVenda = {
                 data: new Date().toLocaleDateString('pt-BR'),
+                criadoEm: agora,
                 clienteId: cli.id,
                 clienteNome: cli.nome,
                 clienteCpf: cli.cpf,
-                itens: [...vendaItensTemporarios],
+                clienteTel: cli.tel,
+                itens: vendaItensTemporarios.map(i => ({ ...i })),
                 prescricao: {
-                    prof: document.getElementById('venda_grau_prof').value || 'Dr. Roberto',
+                    prof: val('venda_grau_prof'),
                     tipo: document.getElementById('venda_grau_tipo').value,
-                    od_sph: document.getElementById('venda_od_sph').value || '0.00',
-                    od_cyl: document.getElementById('venda_od_cyl').value || '0.00',
-                    od_axis: document.getElementById('venda_od_axis').value || '0',
-                    oe_sph: document.getElementById('venda_oe_sph').value || '0.00',
-                    oe_cyl: document.getElementById('venda_oe_cyl').value || '0.00',
-                    oe_axis: document.getElementById('venda_oe_axis').value || '0',
-                    add: document.getElementById('venda_add').value || '0.00'
+                    od_sph: val('venda_od_sph') || '0.00', od_cyl: val('venda_od_cyl') || '0.00', od_axis: val('venda_od_axis') || '0',
+                    oe_sph: val('venda_oe_sph') || '0.00', oe_cyl: val('venda_oe_cyl') || '0.00', oe_axis: val('venda_oe_axis') || '0',
+                    add: val('venda_add') || '0.00'
                 },
                 valorTotal: total,
-                formaPagto: formaPagtoTexto,
-                status: 'CONCLUÍDA'
+                formaPagto: formaPagtoSelect.options[formaPagtoSelect.selectedIndex].text,
+                vendedor: quem,
+                osStatus,
+                laboratorio: vaiProLab ? val('venda_os_lab') : '',
+                previsao,
+                osObs: val('venda_os_obs'),
+                historico: [{ status: osStatus, em: agora, por: quem }]
             };
 
-            // Baixa no estoque
-            vendaItensTemporarios.forEach(item => {
+            // 1) Grava a venda/OS (no banco online, se disponível)
+            vendaEmAndamento = true;
+            try {
+                if (bancoOnlineOk()) {
+                    const linhas = await sbInserir('vendas', [vendaParaLinha(novaVenda)]);
+                    novaVenda = linhaParaVenda(linhas[0]);
+                } else {
+                    novaVenda.id = proximoId(vendas, 2000);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Não foi possível salvar a venda no banco online. Nada foi alterado; tente de novo.', 'danger');
+                return;
+            } finally {
+                vendaEmAndamento = false;
+            }
+
+            // 2) Baixa no estoque (sincroniza com o banco sozinho)
+            novaVenda.itens.forEach(item => {
                 const prod = produtos.find(p => p.cod_barras === item.cod_barras);
                 if (prod) {
                     prod.qtd -= item.qtd;
-                    logSQL(`UPDATE PRODUTO SET QTD_ESTOQUE = ${prod.qtd} WHERE CODIGO_BARRAS = '${prod.cod_barras}';`);
+                    logSQL(`UPDATE PRODUTO SET QTD_ESTOQUE = ${prod.qtd} WHERE CODIGO_BARRAS = ${sqlTxt(prod.cod_barras)};`);
                 }
             });
 
             vendas.unshift(novaVenda);
             salvarVendasBD();
             salvarProdutosBD();
-
-            logSQL(`INSERT INTO VENDA (ID_VENDA, ID_CLIENTE, DATA_VENDA, VALOR_TOTAL, FORMA_PAGTO) VALUES (${novaVenda.id}, ${cli.id}, SYSDATE, ${total}, ${sqlTxt(novaVenda.formaPagto)});`);
-            logSQL(`INSERT INTO PRESCRICAO_OPTICA (ID_PRESCRICAO, ID_CLIENTE, PROFISSIONAL, TIPO, OD_SPH, OE_SPH) VALUES (SEQ_PRESCRICAO.NEXTVAL, ${cli.id}, ${sqlTxt(novaVenda.prescricao.prof)}, ${sqlTxt(novaVenda.prescricao.tipo)}, ${sqlTxt(novaVenda.prescricao.od_sph)}, ${sqlTxt(novaVenda.prescricao.oe_sph)}); COMMIT;`);
+            logSQL(`INSERT INTO VENDAS (ID, CLIENTE_ID, VALOR_TOTAL, FORMA_PAGTO, OS_STATUS, LABORATORIO, PREVISAO_ENTREGA) VALUES (${novaVenda.id}, ${cli.id}, ${total}, ${sqlTxt(novaVenda.formaPagto)}, ${sqlTxt(osStatus)}, ${sqlTxt(novaVenda.laboratorio)}, ${sqlTxt(previsao)}); COMMIT;`);
 
             showToast(`Venda & OS #${novaVenda.id} emitida com sucesso!`);
             fecharModais();
             renderTabelasGerais();
+            visualizarVenda(novaVenda.id);
         }
 
         function visualizarVenda(idVenda) {
-            const v = vendas.find(item => item.id === idVenda);
+            const v = vendas.find(item => Number(item.id) === Number(idVenda));
             if (!v) return;
+            const id = Number(v.id);
 
-            document.getElementById('det_venda_id').textContent = `#${v.id}`;
-            document.getElementById('det_venda_data').textContent = v.data;
-            document.getElementById('det_venda_cliente').textContent = `${v.clienteNome} (CPF: ${v.clienteCpf})`;
-            document.getElementById('det_venda_pagto').textContent = v.formaPagto;
-            document.getElementById('det_venda_total').textContent = `R$ ${Number(v.valorTotal).toFixed(2)}`;
+            document.getElementById('det_venda_id').textContent = `#${id}`;
+            const st = document.getElementById('det_venda_status');
+            st.className = `os-status os-${v.osStatus}`;
+            st.textContent = OS_ETAPAS[v.osStatus] || v.osStatus;
+            document.getElementById('det_venda_data').textContent = v.criadoEm ? dataHoraBR(v.criadoEm) : v.data;
+            document.getElementById('det_venda_cliente').textContent = `${v.clienteNome}${v.clienteCpf ? ` (CPF: ${v.clienteCpf})` : ''}${v.clienteTel ? ` · ${v.clienteTel}` : ''}`;
+            document.getElementById('det_venda_pagto').textContent = v.formaPagto || '-';
+            document.getElementById('det_venda_total').textContent = brl(v.valorTotal);
+            document.getElementById('det_os_lab').textContent = v.laboratorio || '-';
+            document.getElementById('det_os_previsao').textContent = v.previsao ? isoParaBR(v.previsao) + (osAtrasada(v) ? ' (atrasada)' : '') : '-';
+            document.getElementById('det_os_previsao').className = osAtrasada(v) ? 'os-atrasada' : '';
+            document.getElementById('det_os_obs').textContent = v.osObs || '-';
+            document.getElementById('det_os_vendedor').textContent = v.vendedor || '-';
 
             const grauDiv = document.getElementById('det_venda_grau');
             if (v.prescricao) {
                 const r = {}; Object.keys(v.prescricao).forEach(k => r[k] = escHtml(v.prescricao[k]));
                 grauDiv.innerHTML = `
-                    <strong>Tipo:</strong> ${r.tipo} | <strong>Profissional:</strong> ${r.prof}<br>
+                    <strong>Tipo:</strong> ${r.tipo} | <strong>Profissional:</strong> ${r.prof || '-'}<br>
                     <strong>OD:</strong> SPH ${r.od_sph} / CYL ${r.od_cyl} / EIXO ${r.od_axis}°<br>
-                    <strong>OE:</strong> SPH ${r.oe_sph} / CYL ${r.oe_cyl} / EIXO ${r.oe_axis}° | <strong>ADD:</strong> ${r.add}
-                `;
+                    <strong>OE:</strong> SPH ${r.oe_sph} / CYL ${r.oe_cyl} / EIXO ${r.oe_axis}° | <strong>ADD:</strong> ${r.add}`;
             } else {
                 grauDiv.innerHTML = '<em>Nenhuma prescrição cadastrada para esta venda.</em>';
             }
 
-            const tb = document.getElementById('det_venda_itens_tb');
-            tb.innerHTML = '';
-            tb.innerHTML = v.itens.map(i => `<tr>
-                    <td>${escHtml(i.nome)}</td>
-                    <td>${Number(i.qtd) || 0}</td>
-                    <td>${brl(i.venda)}</td>
-                    <td>${brl(i.subtotal)}</td>
+            document.getElementById('det_venda_itens_tb').innerHTML = (v.itens || []).map(i => `<tr>
+                    <td>${escHtml(i.nome)}</td><td>${Number(i.qtd) || 0}</td><td>${brl(i.venda)}</td><td>${brl(i.subtotal)}</td>
                 </tr>`).join('');
 
+            const hist = Array.isArray(v.historico) ? v.historico : [];
+            document.getElementById('det_os_historico').innerHTML = hist.length
+                ? hist.map(h => `<li><b>${escHtml(OS_ETAPAS[h.status] || h.status)}</b> · ${escHtml(dataHoraBR(h.em))}${h.por ? ` · ${escHtml(h.por)}` : ''}</li>`).join('')
+                : '<li>Sem registro de andamento (venda anterior ao controle de OS).</li>';
+
+            const podeMudar = usuarioLogado && ['ADMINISTRADOR', 'VENDEDOR'].includes(usuarioLogado.cargo);
+            const prox = OS_PROXIMA[v.osStatus];
+            document.getElementById('det_os_acoes').innerHTML = [
+                podeMudar && OS_ABERTAS.includes(v.osStatus) ? `<button class="btn btn-danger btn-sm" onclick="mudarEtapaOS(${id}, 'CANCELADA')"><i class="fa-solid fa-xmark"></i> Cancelar OS</button>` : '',
+                `<button class="btn btn-secondary" onclick="imprimirOS(${id})"><i class="fa-solid fa-file-lines"></i> Imprimir</button>`,
+                `<button class="btn" style="background:#1faa59;color:#fff;" onclick="avisarClienteOS(${id})"><i class="fa-solid fa-whatsapp"></i> WhatsApp</button>`,
+                prox && podeMudar ? `<button class="btn btn-cyan" onclick="mudarEtapaOS(${id}, '${prox}')"><i class="fa-solid ${OS_BOTAO[v.osStatus][0]}"></i> ${OS_BOTAO[v.osStatus][1]}</button>` : '',
+                `<button class="btn btn-secondary" onclick="fecharModais()">Fechar</button>`
+            ].join('');
+
             document.getElementById('modalDetalhesVenda').classList.add('active');
+        }
+
+        // Avança (ou cancela) a OS e registra quem fez e quando
+        async function mudarEtapaOS(idVenda, novoStatus) {
+            if (!verificarPermissaoAcao('ADD_VENDA')) return;
+            const v = vendas.find(item => Number(item.id) === Number(idVenda));
+            if (!v || v.osStatus === novoStatus) return;
+            if (novoStatus === 'CANCELADA' && !confirm(`Cancelar a OS nº ${v.id}? Os produtos voltam para o estoque.`)) return;
+
+            const anterior = { osStatus: v.osStatus, historico: v.historico };
+            v.osStatus = novoStatus;
+            v.historico = [...(v.historico || []), { status: novoStatus, em: new Date().toISOString(), por: usuarioLogado ? usuarioLogado.nome : '' }];
+            try {
+                if (bancoOnlineOk()) await sbAtualizar('vendas', v.id, { os_status: v.osStatus, historico: v.historico });
+            } catch (err) {
+                console.error(err);
+                Object.assign(v, anterior);
+                showToast('Não foi possível atualizar a OS no banco online. Tente de novo.', 'danger');
+                return;
+            }
+            if (novoStatus === 'CANCELADA') {
+                (v.itens || []).forEach(item => {
+                    const prod = produtos.find(p => p.cod_barras === item.cod_barras);
+                    if (prod) prod.qtd = Number(prod.qtd) + Number(item.qtd);
+                });
+                salvarProdutosBD();
+            }
+            salvarVendasBD();
+            logSQL(`UPDATE VENDAS SET OS_STATUS = ${sqlTxt(novoStatus)} WHERE ID = ${Number(v.id)}; COMMIT;`);
+            showToast(novoStatus === 'PRONTO'
+                ? `OS nº ${v.id} pronta! Clique em "Avisar" para chamar o cliente no WhatsApp.`
+                : `OS nº ${v.id}: ${OS_ETAPAS[novoStatus]}.`, novoStatus === 'CANCELADA' ? 'warning' : 'success');
+            renderTabelasGerais();
+            if (document.getElementById('modalDetalhesVenda').classList.contains('active')) visualizarVenda(v.id);
+        }
+
+        function telefoneOS(v) {
+            const cli = clientes.find(c => c.id === v.clienteId);
+            let tel = String((cli && cli.tel) || v.clienteTel || '').replace(/\D/g, '');
+            if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
+            return tel;
+        }
+
+        function avisarClienteOS(idVenda) {
+            const v = vendas.find(item => Number(item.id) === Number(idVenda));
+            if (!v) return;
+            const tel = telefoneOS(v);
+            if (!tel) { showToast('Este cliente não tem telefone cadastrado.', 'warning'); return; }
+            const nome = String(v.clienteNome || '').split(' ')[0];
+            const textos = {
+                AGUARDANDO_LAB: `Olá, ${nome}! Recebemos seu pedido na Ótica Estações MZ (OS nº ${v.id}).${v.previsao ? ` A previsão de entrega é ${isoParaBR(v.previsao)}.` : ''} Avisaremos quando estiver pronto!`,
+                NO_LAB: `Olá, ${nome}! Seus óculos (OS nº ${v.id}) já estão no laboratório.${v.previsao ? ` Previsão de entrega: ${isoParaBR(v.previsao)}.` : ''}`,
+                PRONTO: `Olá, ${nome}! Seus óculos estão prontos para retirada na Ótica Estações MZ (OS nº ${v.id}). Estamos te esperando!`,
+                ENTREGUE: `Olá, ${nome}! Obrigado por escolher a Ótica Estações MZ. Qualquer ajuste nos seus óculos (OS nº ${v.id}), é só chamar!`,
+                CANCELADA: `Olá, ${nome}! Sobre a sua OS nº ${v.id} na Ótica Estações MZ:`
+            };
+            window.open(`https://wa.me/${tel}?text=${encodeURIComponent(textos[v.osStatus] || textos.PRONTO)}`, '_blank', 'noopener');
+        }
+
+        // Impressão: via da loja + canhoto do cliente com assinatura
+        function imprimirOS(idVenda) {
+            const v = vendas.find(item => Number(item.id) === Number(idVenda));
+            if (!v) return;
+            const e = escHtml, p = v.prescricao || {};
+            const itens = (v.itens || []).map(i => `<tr><td>${e(i.nome)}</td><td>${Number(i.qtd) || 0}</td><td>${brl(i.venda)}</td><td>${brl(i.subtotal)}</td></tr>`).join('');
+            const cab = via => `<div class="cab"><div><b>Ótica Estações MZ</b><br><small>Ordem de Serviço · ${via}</small></div><div class="num">OS nº ${Number(v.id)}</div></div>`;
+            const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>OS ${Number(v.id)} - Ótica Estações MZ</title><style>
+                *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif} body{margin:18px;color:#111;font-size:12px}
+                .cab{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:8px} .cab b{font-size:16px}
+                .num{font-size:18px;font-weight:bold} table{width:100%;border-collapse:collapse;margin:6px 0} td,th{border:1px solid #999;padding:4px 6px;text-align:left}
+                th{background:#eee} .g{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-bottom:6px} .tot{text-align:right;font-size:14px;font-weight:bold}
+                .ass{margin-top:28px;display:flex;gap:30px} .ass div{flex:1;border-top:1px solid #111;padding-top:3px;text-align:center}
+                .corte{border-top:1px dashed #666;margin:18px 0;text-align:center;color:#666;font-size:10px} @media print{body{margin:8mm}}
+            </style></head><body>
+                ${cab('Via da loja')}
+                <div class="g"><div><b>Cliente:</b> ${e(v.clienteNome)}</div><div><b>CPF:</b> ${e(v.clienteCpf || '-')}</div>
+                <div><b>Telefone:</b> ${e(v.clienteTel || '-')}</div><div><b>Emissão:</b> ${e(v.criadoEm ? dataHoraBR(v.criadoEm) : v.data)}</div>
+                <div><b>Laboratório:</b> ${e(v.laboratorio || '-')}</div><div><b>Previsão:</b> ${v.previsao ? isoParaBR(v.previsao) : '-'}</div>
+                <div><b>Vendedor:</b> ${e(v.vendedor || '-')}</div><div><b>Pagamento:</b> ${e(v.formaPagto || '-')}</div></div>
+                <table><tr><th></th><th>Esférico</th><th>Cilíndrico</th><th>Eixo</th><th>Adição</th></tr>
+                <tr><th>OD</th><td>${e(p.od_sph || '')}</td><td>${e(p.od_cyl || '')}</td><td>${e(p.od_axis || '')}°</td><td rowspan="2">${e(p.add || '')}</td></tr>
+                <tr><th>OE</th><td>${e(p.oe_sph || '')}</td><td>${e(p.oe_cyl || '')}</td><td>${e(p.oe_axis || '')}°</td></tr></table>
+                <div><b>Tipo:</b> ${e(p.tipo || '-')} · <b>Profissional:</b> ${e(p.prof || '-')}</div>
+                ${v.osObs ? `<div><b>Observação:</b> ${e(v.osObs)}</div>` : ''}
+                <table><tr><th>Produto</th><th>Qtd</th><th>Unit.</th><th>Subtotal</th></tr>${itens}</table>
+                <div class="tot">Total: ${brl(v.valorTotal)}</div>
+                <div class="corte">✂ - - - - - - - - - - - - recorte aqui - - - - - - - - - - - -</div>
+                ${cab('Protocolo do cliente')}
+                <div class="g"><div><b>Cliente:</b> ${e(v.clienteNome)}</div><div><b>Previsão de entrega:</b> ${v.previsao ? isoParaBR(v.previsao) : '-'}</div>
+                <div><b>Total:</b> ${brl(v.valorTotal)}</div><div><b>Pagamento:</b> ${e(v.formaPagto || '-')}</div></div>
+                <p>Apresente este protocolo para retirar seus óculos. Dúvidas: fale com a loja pelo WhatsApp.</p>
+                <div class="ass"><div>Assinatura do cliente</div><div>Ótica Estações MZ</div></div>
+                <script>window.onload = () => setTimeout(() => window.print(), 300);<\/script>
+            </body></html>`;
+            const janela = window.open('', '_blank');
+            if (!janela) { showToast('O navegador bloqueou a janela de impressão. Permita pop-ups para este site.', 'warning'); return; }
+            janela.document.open(); janela.document.write(html); janela.document.close();
         }
 
         // ================= BUSCA DE CEP (REUTILIZÁVEL PARA CLIENTES E FORNECEDORES) =================
@@ -2513,10 +2790,18 @@
             document.getElementById('modalConfirmDelete').classList.add('active');
         }
 
-        function executarExclusaoConfirmada() {
+        async function executarExclusaoConfirmada() {
             const { tipo, id } = exclusaoPendente;
 
             if (tipo === 'cliente') {
+                try {
+                    if (bancoOnlineOk()) await sbExcluir('clientes', id);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Não foi possível excluir o cliente no banco online.', 'danger');
+                    fecharModais();
+                    return;
+                }
                 const c = clientes.find(item => item.id === id);
                 const nome = c ? c.nome : '';
                 clientes = clientes.filter(item => item.id !== id);
@@ -2622,7 +2907,7 @@
             return !primeiroErro;
         }
 
-        function salvarCliente(e) {
+        async function salvarCliente(e) {
             if (e && e.preventDefault) e.preventDefault();
             if (!verificarPermissaoAcao('ADD_CLIENTE')) return;
 
@@ -2652,7 +2937,7 @@
             const doCep = enderecoCepConsultado['cli_endereco'];
             const extraido = doCep && endereco.includes(doCep.cidade) ? doCep : extrairBairroCidade(endereco);
 
-            const novo = {
+            let novo = {
                 id: proximoIdCliente(),
                 nome,
                 apelido: val('cli_apelido'),
@@ -2666,6 +2951,16 @@
                 ativo: true,
                 dataCadastro: isoLocal(new Date())
             };
+            if (bancoOnlineOk()) {
+                try {
+                    const gravados = await sbInserir('clientes', [clienteParaLinha(novo)]);
+                    novo = linhaParaCliente(gravados[0]);
+                } catch (err) {
+                    console.error(err);
+                    showToast(/23505/.test(err.message) ? 'Já existe um cliente com este CPF no banco online.' : 'Não foi possível salvar o cliente no banco online. Tente de novo.', 'danger');
+                    return;
+                }
+            }
             clientes.push(novo);
             clienteSelecionadoId = novo.id;
             salvarClientesBD();
@@ -2698,7 +2993,7 @@
             }
         }
 
-        function confirmarEdicaoCliente(e) {
+        async function confirmarEdicaoCliente(e) {
             if (e && e.preventDefault) e.preventDefault();
             const id = parseInt(document.getElementById('edit_cli_id').value);
             const cli = clientes.find(c => c.id === id);
@@ -2725,6 +3020,14 @@
             if (cli.endereco !== enderecoAnterior) {
                 const extraido = extrairBairroCidade(cli.endereco);
                 if (extraido.cidade) { cli.cidade = extraido.cidade; cli.bairro = extraido.bairro || cli.bairro; }
+            }
+            try {
+                if (bancoOnlineOk()) await sbAtualizar('clientes', id, clienteParaLinha(cli));
+            } catch (err) {
+                console.error(err);
+                showToast('Não foi possível salvar a alteração no banco online. Tente de novo.', 'danger');
+                await atualizarDoBanco(true);          // volta para o que está no banco
+                return;
             }
             salvarClientesBD();
             logSQL(`UPDATE CLIENTE SET NOME_CLIENTE=${sqlTxt(cli.nome)}, APELIDO=${sqlTxt(cli.apelido)}, TELEFONE=${sqlTxt(cli.tel)}, EMAIL=${sqlTxt(cli.email)}, ENDERECO=${sqlTxt(cli.endereco)}, BAIRRO=${sqlTxt(cli.bairro)}, CIDADE=${sqlTxt(cli.cidade)} WHERE ID_CLIENTE=${id}; COMMIT;`);
@@ -3489,11 +3792,143 @@
                 showToast('Banco online conectado, mas houve erro ao carregar os produtos.', 'warning');
                 logSQL('-- SUPABASE: erro ao carregar produtos (' + e.message + ')');
             }
+            await atualizarDoBanco(true);
+        }
+
+        /* ---------------------------------------------------------------------
+           CLIENTES E VENDAS/OS NO BANCO ONLINE (tabelas do arquivo 3-clientes-e-os.sql)
+           Toda gravação vai direto para o banco; a cópia no navegador é só cache.
+           Se as tabelas ainda não existirem, o painel continua salvando só aqui.
+           --------------------------------------------------------------------- */
+        let sbTabelasOk = false, sbUltimaAtualizacao = 0, sbAvisouTabelas = false;
+        const SEMENTES_CLIENTES = [1476, 1477, 1478, 1479, 1480], SEMENTES_VENDAS = [2001];   // dados de exemplo: não vão para o banco
+        const bancoOnlineOk = () => Boolean(sbSessao) && sbTabelasOk;
+
+        function clienteParaLinha(c) {
+            const t = v => (String(v ?? '').trim() || null);
+            return {
+                nome: String(c.nome || '').trim(), apelido: t(c.apelido), cpf: t(c.cpf), telefone: t(c.tel), email: t(c.email),
+                cep: t(c.cep), endereco: t(c.endereco), bairro: t(c.bairro), cidade: t(c.cidade),
+                ativo: c.ativo !== false, data_cadastro: c.dataCadastro || isoLocal(new Date())
+            };
+        }
+        function linhaParaCliente(l) {
+            return {
+                id: Number(l.id), nome: l.nome || '', apelido: l.apelido || '', cpf: l.cpf || '', tel: l.telefone || '', email: l.email || '',
+                cep: l.cep || '', endereco: l.endereco || '', bairro: l.bairro || '', cidade: l.cidade || '',
+                ativo: l.ativo !== false, dataCadastro: l.data_cadastro || ''
+            };
+        }
+        function vendaParaLinha(v) {
+            const criado = v.criadoEm || (v.data ? brParaIso(v.data) + 'T12:00:00' : new Date().toISOString());
+            return {
+                criado_em: criado, cliente_id: v.clienteId || null, cliente_nome: v.clienteNome || '', cliente_cpf: v.clienteCpf || null,
+                cliente_telefone: v.clienteTel || null, itens: v.itens || [], prescricao: v.prescricao || null,
+                valor_total: Number(v.valorTotal) || 0, forma_pagto: v.formaPagto || null, vendedor: v.vendedor || null,
+                os_status: v.osStatus || 'ENTREGUE', laboratorio: v.laboratorio || null, previsao_entrega: v.previsao || null,
+                os_obs: v.osObs || null, historico: v.historico || []
+            };
+        }
+        function linhaParaVenda(l) {
+            const d = new Date(l.criado_em);
+            return {
+                id: Number(l.id), criadoEm: l.criado_em, data: d.toLocaleDateString('pt-BR'),
+                clienteId: l.cliente_id == null ? null : Number(l.cliente_id), clienteNome: l.cliente_nome || '', clienteCpf: l.cliente_cpf || '',
+                clienteTel: l.cliente_telefone || '', itens: Array.isArray(l.itens) ? l.itens : [], prescricao: l.prescricao || null,
+                valorTotal: Number(l.valor_total) || 0, formaPagto: l.forma_pagto || '', vendedor: l.vendedor || '',
+                osStatus: l.os_status || 'ENTREGUE', laboratorio: l.laboratorio || '', previsao: l.previsao_entrega || '',
+                osObs: l.os_obs || '', historico: Array.isArray(l.historico) ? l.historico : []
+            };
+        }
+
+        async function sbSelectTudo(tabela, ordem) {
+            let linhas = [], inicio = 0;
+            while (true) {
+                const r = await sbFetch(`/rest/v1/${tabela}?select=*&order=${ordem}`, { headers: { Range: inicio + '-' + (inicio + 999), 'Range-Unit': 'items' } });
+                const pagina = await r.json();
+                linhas = linhas.concat(pagina);
+                if (pagina.length < 1000) return linhas;
+                inicio += 1000;
+            }
+        }
+        async function sbInserir(tabela, linhas) {
+            const r = await sbFetch(`/rest/v1/${tabela}`, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(linhas) });
+            return r.json();
+        }
+        async function sbAtualizar(tabela, id, campos) {
+            await sbFetch(`/rest/v1/${tabela}?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(campos) });
+        }
+        async function sbExcluir(tabela, id) {
+            await sbFetch(`/rest/v1/${tabela}?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+        }
+
+        // Baixa clientes e vendas do banco. Na primeira vez (banco vazio), o administrador
+        // envia os cadastros reais que estavam só neste navegador (os exemplos não vão).
+        let sbAtualizando = null;                // evita duas atualizações (e migrações) ao mesmo tempo
+        function atualizarDoBanco(forcar = false) {
+            if (!sbSessao) return Promise.resolve();
+            if (sbAtualizando) return sbAtualizando;
+            if (!forcar && Date.now() - sbUltimaAtualizacao < 20000) return Promise.resolve();     // no máximo a cada 20 s
+            sbUltimaAtualizacao = Date.now();
+            sbAtualizando = baixarClientesEVendas().finally(() => { sbAtualizando = null; });
+            return sbAtualizando;
+        }
+
+        async function baixarClientesEVendas() {
+            try {
+                let linhasCli = await sbSelectTudo('clientes', 'nome');
+                let linhasVen = await sbSelectTudo('vendas', 'id.desc');
+                sbTabelasOk = true;
+
+                // Banco vazio e cadastros reais só neste navegador: só o administrador envia (nada é apagado antes)
+                const admin = usuarioLogado && usuarioLogado.cargo === 'ADMINISTRADOR';
+                const reais = clientes.filter(c => !SEMENTES_CLIENTES.includes(c.id));
+                if (!linhasCli.length && reais.length && !admin) {
+                    showToast('Há clientes salvos só neste computador. Entre como administrador para enviá-los ao banco online.', 'warning');
+                    renderClientes(); renderTabelasGerais();
+                    return;
+                }
+                if (!linhasCli.length && reais.length) {
+                    {
+                        await sbInserir('clientes', reais.map(c => ({ id: c.id, ...clienteParaLinha(c) })));
+                        const ids = new Set(reais.map(c => c.id));
+                        const vendasReais = vendas.filter(v => !SEMENTES_VENDAS.includes(Number(v.id)));
+                        if (!linhasVen.length && vendasReais.length) {
+                            await sbInserir('vendas', vendasReais.map(v => ({ id: Number(v.id), ...vendaParaLinha({ ...v, clienteId: ids.has(v.clienteId) ? v.clienteId : null }) })));
+                        }
+                        showToast(`${reais.length} cliente(s) e ${vendasReais.length} venda(s) enviados para o banco online.`);
+                        logSQL(`-- SUPABASE: migração inicial de ${reais.length} cliente(s) e ${vendasReais.length} venda(s)`);
+                        linhasCli = await sbSelectTudo('clientes', 'nome');
+                        linhasVen = await sbSelectTudo('vendas', 'id.desc');
+                    }
+                }
+
+                clientes = linhasCli.map(linhaParaCliente);
+                vendas = linhasVen.map(linhaParaVenda);
+                salvarClientesBD();
+                salvarVendasBD();
+                logSQL(`-- SUPABASE: ${clientes.length} cliente(s) e ${vendas.length} venda(s)/OS carregados`);
+            } catch (e) {
+                console.error(e);
+                if (/PGRST205|42P01|does not exist|Could not find the table/i.test(e.message)) {
+                    sbTabelasOk = false;
+                    if (!sbAvisouTabelas) {
+                        sbAvisouTabelas = true;
+                        showToast('Para salvar clientes e OS no banco online, rode o arquivo 3-clientes-e-os.sql no Supabase. Por enquanto, ficam só neste computador.', 'warning');
+                    }
+                } else {
+                    showToast('Não foi possível atualizar clientes e OS do banco online agora.', 'warning');
+                }
+            }
+            renderClientes();
+            renderTabelasGerais();
         }
 
         function desconectarSupabase() {
             if (sbSessao) sbFetch('/auth/v1/logout', { method: 'POST' }).catch(() => {});
             sbSessao = null;
+            sbTabelasOk = false;
+            sbUltimaAtualizacao = 0;
             sbUltimoEnviado = new Map();
             clearTimeout(sbTimer);
             pararPedidosSite();

@@ -6,6 +6,7 @@
 | `painel.html` | Painel interno da ótica (clientes, produtos, vendas/OS, pedidos do site) |
 | `supabase/1-instalar-banco.sql` | Cria tabelas, função de pedido e regras de segurança (rodar 1 vez) |
 | `supabase/2-cargos-funcionarios.sql` | Define o cargo de cada funcionário do painel |
+| `supabase/3-clientes-e-os.sql` | Clientes e vendas/ordens de serviço no banco online |
 
 Os dois usam o mesmo banco no **Supabase**: o que o painel cadastra aparece na loja, e os pedidos da loja aparecem no painel.
 
@@ -30,6 +31,10 @@ E no rodapé, troque “Endereço da loja aqui, Cidade/UF”.
 - Quem não tiver cargo não entra no painel.
 - A chave `anon` que aparece no código é pública por natureza; quem protege os dados são as regras (RLS) do banco. Nunca coloque a chave `service_role` em nenhum arquivo.
 
+## Ordens de serviço (OS)
+Cada venda vira uma OS com as etapas **Aguardando laboratório → No laboratório → Pronto → Entregue** (ou Cancelada, que devolve os produtos ao estoque).
+Na aba *Vendas*: filtros por etapa, OS atrasadas em vermelho, botão **Avisar** (WhatsApp do cliente com mensagem pronta) e **Imprimir** (via da loja + protocolo do cliente com assinatura).
+
 ## Limitações conhecidas
-- Clientes, vendas/OS, funcionários e fornecedores ficam salvos **no navegador** do computador do painel (localStorage). Limpar o navegador ou trocar de computador perde esses dados. O próximo passo é levá-los para tabelas no Supabase.
+- Clientes e vendas/OS ficam no Supabase depois de rodar `3-clientes-e-os.sql`. Funcionários e fornecedores ainda ficam salvos no navegador do computador do painel.
 - Pedidos do site não dão baixa automática no estoque; a equipe ajusta no painel ao confirmar o pedido.
