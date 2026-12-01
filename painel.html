@@ -428,6 +428,134 @@
         /* REGRAS DE PERMISSÃO RBAC */
         .rbac-disabled { opacity: 0.4; cursor: not-allowed !important; pointer-events: none; }
         .rbac-hidden { display: none !important; }
+
+        /* =====================================================================
+           REVISÃO VISUAL — campos do mesmo tamanho, hierarquia de botões,
+           tabelas legíveis, formulários em 2 colunas e menu de celular
+           ===================================================================== */
+        :root { --campo-h: 42px; --campo-bg: #0a1222; --campo-borda: #243149; --raio: 8px; }
+        html { color-scheme: dark; }
+        body { font-size: 15px; }
+
+        /* Campos: todos com a mesma altura, cor e foco */
+        main input:not([type=checkbox]):not([type=radio]):not([type=file]),
+        main select,
+        .modal input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+        .modal select, .modal textarea {
+            height: var(--campo-h); padding: 0 12px; font-size: 0.9rem; color: #f1f5f9;
+            background: var(--campo-bg); border: 1px solid var(--campo-borda); border-radius: var(--raio);
+            transition: border-color .15s, box-shadow .15s; width: 100%;
+        }
+        .modal textarea { height: auto; min-height: 80px; padding: 10px 12px; resize: vertical; }
+        main input:focus, main select:focus, .modal input:focus, .modal select:focus, .modal textarea:focus {
+            outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
+        }
+        main input::placeholder, .modal input::placeholder { color: #5b6b84; }
+        main input:disabled, main select:disabled { opacity: .45; }
+        .modal input[type=file] { width: 100%; padding: 10px; background: var(--campo-bg); border: 1px dashed var(--campo-borda); border-radius: var(--raio); color: var(--text-muted); }
+
+        /* Rótulos */
+        .form-group { margin-bottom: 1rem; }
+        .form-group label, .cli-field label { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; letter-spacing: .1px; }
+        .form-group label .obrig { color: var(--accent-cyan); margin-left: 2px; }
+        .form-ajuda { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; }
+
+        /* Botões: altura padrão e hierarquia (principal cheio, secundário contornado) */
+        .btn { height: 40px; padding: 0 16px; border-radius: var(--raio); font-size: 0.875rem; white-space: nowrap; justify-content: center; }
+        .btn-sm { height: 32px; padding: 0 10px; font-size: 0.78rem; }
+        .btn-outline { background: transparent; color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.45); }
+        .btn-outline:hover { background: rgba(0, 242, 254, 0.08); border-color: var(--accent-cyan); }
+        .btn-secondary { background: #233047; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+        /* Filtros com período: não cortam o texto e quebram linha se faltar espaço */
+        /* Período: lista na 1ª linha, "data a data" na 2ª */
+        .cli-periodo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+        .cli-periodo select { grid-column: 1 / -1; border-radius: var(--raio) !important; }
+        .cli-periodo input, .cli-periodo input:last-child { border-radius: var(--raio) !important; border: 1px solid var(--campo-borda) !important; }
+        .cli-periodo .cli-sep { background: none; border: none; padding: 0 2px; height: auto; color: var(--text-muted); }
+        .prod-icon-field input, .prod-icon-field select { padding-left: 2.5rem !important; }
+        .prod-ordem select { border-radius: var(--raio) 0 0 var(--raio) !important; }
+        .prod-sort-btn { height: var(--campo-h); border-color: var(--campo-borda); }
+        .cli-filter-grid { gap: 1rem 1.25rem; }
+
+        /* Tabelas: texto alinhado à esquerda, linhas separadas e destaque ao passar o mouse */
+        table { font-size: 0.86rem; }
+        th, td { text-align: left; padding: 11px 12px; border: none; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .4px; color: #8fb3c9; background: #0b1424; white-space: nowrap; }
+        tbody tr:hover td { background: rgba(0, 242, 254, 0.035); }
+        .ped-acoes, .prod-acoes, .os-acoes { justify-content: flex-start; }
+        .table-container, .prod-table-wrap { overflow-x: auto; }
+
+        /* Cartões, títulos e espaçamento */
+        main { padding: 1.75rem 2rem; }
+        .page-title { font-size: 1.35rem; font-weight: 300; margin-bottom: 1.25rem; }
+        .cli-card, .detail-box, .table-container { border-radius: 12px; }
+        .cli-result-text { font-size: 1.05rem; color: var(--text-muted); }
+        .cli-row { padding: 0.9rem 0.25rem; }
+        .cli-row-avatar { background: linear-gradient(135deg, rgba(0,242,254,.18), rgba(79,172,254,.18)); border: 1px solid rgba(0,242,254,.35); color: var(--accent-cyan); font-weight: 700; font-size: 0.95rem; }
+        .cli-row-info h5 { font-size: 1rem; }
+
+        /* Janelas (modais): mais largas para formulários, título fixo e botões sempre visíveis */
+        .modal { padding: 1.5rem 1.75rem; border-radius: 14px; max-height: 92vh; }
+        .modal h3 { font-size: 1.15rem; margin-bottom: 1.25rem; }
+        .modal-form { max-width: 640px; }
+        .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+        .grade-2 > .inteira { grid-column: 1 / -1; }
+        .rodape-modal { display: flex; justify-content: flex-end; gap: 10px; position: sticky; bottom: -1.5rem; margin: 0.5rem -1.75rem -1.5rem; padding: 1rem 1.75rem; background: var(--bg-card); border-top: 1px solid var(--border); border-radius: 0 0 14px 14px; z-index: 2; }
+        #modalNovaVenda .modal { max-width: 860px; }
+        #modalNovaVenda form > div[style*="background"] { border-radius: 10px !important; }
+
+        /* Receita em formato de tabela (OD/OE x esférico, cilíndrico, eixo, adição) */
+        .receita-grade { display: grid; grid-template-columns: 56px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; background: #050a12; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
+        .receita-grade .cab { font-size: 0.72rem; font-weight: 700; color: #8fb3c9; text-transform: uppercase; letter-spacing: .4px; }
+        .receita-grade .olho { font-weight: 800; color: var(--accent-cyan); }
+        .receita-grade input { text-align: center; }
+        .receita-grade .curto { display: none; }
+
+        /* Menu do celular */
+        .btn-menu { display: none; background: none; border: 1px solid var(--border); color: var(--text-main); width: 40px; height: 40px; border-radius: var(--raio); align-items: center; justify-content: center; cursor: pointer; }
+        .btn-menu svg { width: 20px; height: 20px; }
+        #menu-fundo { display: none; }
+
+        @media (max-width: 900px) {
+            body { font-size: 14px; }
+            header { padding: 0.6rem 1rem; flex-wrap: nowrap; }
+            .btn-menu { display: inline-flex; }
+            .logo-area { font-size: 1rem; gap: 8px; }
+            .logo-area small, #user-display-name, .user-info-box .role-badge { display: none; }
+            .btn-logout span, .btn-logout { padding: 0.4rem 0.6rem; }
+            aside { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 9500; padding-top: 1rem; transform: translateX(-105%); transition: transform .25s ease; box-shadow: 0 0 40px rgba(0,0,0,.6); overflow-y: auto; }
+            body.menu-aberto aside { transform: none; }
+            body.menu-aberto #menu-fundo { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 9400; }
+            main { padding: 1rem; }
+            .page-title-lg { font-size: 1.3rem; }
+            .cli-card-top, .cli-filters { padding: 1rem; }
+            .cli-top-actions .btn, .cli-top-actions .cli-dropdown { flex: 1 1 auto; }
+            .cli-top-actions .cli-dropdown .btn { width: 100%; }
+            .cli-export-actions .btn { flex: 1 1 auto; }
+            .cli-filter-footer .btn { width: 100%; }
+            .cli-list { padding: 0.25rem 1rem 0.75rem; }
+            .cli-row { flex-wrap: wrap; }
+            .cli-row-actions { width: 100%; justify-content: flex-start; }
+            .grade-2, .os-grid, .info-cards-grid { grid-template-columns: 1fr; }
+            .modal { width: 100%; max-width: none !important; max-height: 100vh; height: 100%; border-radius: 0; padding: 1.25rem 1rem; }
+            .rodape-modal { margin: 0.5rem -1rem -1.25rem; padding: 0.85rem 1rem; bottom: -1.25rem; border-radius: 0; }
+            .rodape-modal .btn { flex: 1; }
+            .receita-grade { grid-template-columns: 40px repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px; }
+            .receita-grade input { padding: 0 4px; font-size: 0.82rem; }
+            #modalNovaVenda div[style*="grid-template-columns: 2fr 1fr 120px"] { grid-template-columns: 1fr 1fr !important; }
+            #modalNovaVenda div[style*="grid-template-columns: 2fr 1fr 120px"] > :first-child { grid-column: 1 / -1; }
+            #modalNovaVenda div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+            #modalNovaVenda div[style*="grid-column: span 2"] { grid-column: auto !important; }
+            .receita-grade .longo { display: none; }
+            .receita-grade .curto { display: inline; }
+            .detail-box h4 { justify-content: flex-start; gap: 8px; }
+            .page-title { flex-direction: column; align-items: stretch; }
+            .ped-filtros { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+            .os-busca { min-width: 200px; }
+            #toast-container { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+        }
     </style>
 </head>
 <body>
@@ -493,10 +621,12 @@
 
     <!-- APLICAÇÃO PRINCIPAL (SISTEMA DE GESTÃO) -->
     <div id="main-app" style="display: none;">
+        <div id="menu-fundo" onclick="document.body.classList.remove('menu-aberto')"></div>
         <header>
             <div class="logo-area">
+                <button class="btn-menu" aria-label="Abrir menu" onclick="document.body.classList.toggle('menu-aberto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
                 <i class="fa-solid fa-glasses"></i>
-                <span>Ótica Estações MZ | <small style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">Neuro Vision System</small></span>
+                <span>Ótica Estações MZ <small class="logo-sub" style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">| Neuro Vision System</small></span>
             </div>
             <div class="user-profile">
                 <div class="user-info-box">
@@ -538,7 +668,7 @@
                                 <div class="cli-top-actions">
                                     <button class="btn btn-cyan btn-rbac-add-cli" onclick="abrirModalCliente()"><i class="fa-solid fa-plus"></i> Novo Cliente</button>
                                     <div class="cli-dropdown">
-                                        <button class="btn btn-cyan" onclick="toggleMenuImportarClientes(event)"><i class="fa-solid fa-cloud-arrow-up"></i> Importar Clientes <i class="fa-solid fa-caret-down"></i></button>
+                                        <button class="btn btn-outline" onclick="toggleMenuImportarClientes(event)"><i class="fa-solid fa-cloud-arrow-up"></i> Importar Clientes <i class="fa-solid fa-caret-down"></i></button>
                                         <div class="cli-dropdown-menu" id="menuImportarClientes">
                                             <button type="button" onclick="selecionarArquivoImportacaoClientes()"><i class="fa-solid fa-file-excel"></i> Importar planilha (.xlsx)</button>
                                             <button type="button" onclick="baixarModeloImportacaoClientes()"><i class="fa-solid fa-download"></i> Baixar planilha modelo</button>
@@ -576,7 +706,7 @@
                                         <label>Período</label>
                                         <div class="cli-periodo">
                                             <select id="cli_f_periodo" onchange="aplicarPeriodoRapido()">
-                                                <option value="">Escolha uma opção</option>
+                                                <option value="">Período rápido</option>
                                                 <option value="hoje">Hoje</option>
                                                 <option value="7dias">Últimos 7 dias</option>
                                                 <option value="mes">Este mês</option>
@@ -609,8 +739,8 @@
                         <p class="cli-result-text" id="cli_result_text">-</p>
 
                         <div class="cli-export-actions">
-                            <button class="btn btn-cyan" onclick="exportarClientes()"><i class="fa-solid fa-cloud-arrow-down"></i> Exportar Clientes</button>
-                            <button class="btn btn-cyan" onclick="exportarReceitas()"><i class="fa-solid fa-table-cells-large"></i> Exportar Receitas</button>
+                            <button class="btn btn-outline" onclick="exportarClientes()"><i class="fa-solid fa-cloud-arrow-down"></i> Exportar Clientes</button>
+                            <button class="btn btn-outline" onclick="exportarReceitas()"><i class="fa-solid fa-table-cells-large"></i> Exportar Receitas</button>
                         </div>
 
                         <div class="cli-card">
@@ -633,15 +763,15 @@
                             <div class="cli-top-actions">
                                 <button class="btn btn-cyan" onclick="abrirModalProduto()"><i class="fa-solid fa-plus"></i> Novo Produto</button>
                                 <div class="cli-dropdown">
-                                    <button class="btn btn-cyan" onclick="toggleMenu('menuModelosProdutos', event)"><i class="fa-solid fa-file-excel"></i> Baixar Planilhas Modelos <i class="fa-solid fa-caret-down"></i></button>
+                                    <button class="btn btn-outline" onclick="toggleMenu('menuModelosProdutos', event)"><i class="fa-solid fa-file-excel"></i> Baixar Planilhas Modelos <i class="fa-solid fa-caret-down"></i></button>
                                     <div class="cli-dropdown-menu" id="menuModelosProdutos">
                                         <button type="button" onclick="baixarModeloProdutosXlsx()"><i class="fa-solid fa-file-excel"></i> Modelo Excel (.xlsx)</button>
                                         <button type="button" onclick="baixarModeloProdutosTxt()"><i class="fa-solid fa-file-lines"></i> Modelo Texto (.txt)</button>
                                     </div>
                                 </div>
-                                <button class="btn btn-cyan" onclick="abrirModalImportarTxt()"><i class="fa-solid fa-cloud-arrow-up"></i> Importar Planilhas</button>
-                                <button class="btn btn-cyan" onclick="abrirHistoricoImportacoes()"><i class="fa-solid fa-clock-rotate-left"></i> Histórico de importações</button>
-                                <button class="btn btn-cyan btn-icon" title="Ajuda sobre importação" onclick="abrirInfo('importacao')"><i class="fa-solid fa-circle-exclamation"></i></button>
+                                <button class="btn btn-outline" onclick="abrirModalImportarTxt()"><i class="fa-solid fa-cloud-arrow-up"></i> Importar Planilhas</button>
+                                <button class="btn btn-outline" onclick="abrirHistoricoImportacoes()"><i class="fa-solid fa-clock-rotate-left"></i> Histórico de importações</button>
+                                <button class="btn btn-outline btn-icon" title="Ajuda sobre importação" onclick="abrirInfo('importacao')"><i class="fa-solid fa-circle-exclamation"></i></button>
                             </div>
                         </div>
 
@@ -667,7 +797,7 @@
                                     <label>Período</label>
                                     <div class="cli-periodo">
                                         <select id="prod_f_periodo" onchange="aplicarPeriodoRapidoIds('prod_f_periodo', 'prod_f_data_ini', 'prod_f_data_fim')">
-                                            <option value="">Escolha uma opção</option>
+                                            <option value="">Período rápido</option>
                                             <option value="hoje">Hoje</option>
                                             <option value="7dias">Últimos 7 dias</option>
                                             <option value="mes">Este mês</option>
@@ -747,10 +877,10 @@
                     <p class="cli-result-text" id="prod_result_text">-</p>
 
                     <div class="cli-export-actions">
-                        <button class="btn btn-cyan" onclick="exportarProdutos('completa')"><i class="fa-solid fa-download"></i> Exportar completa</button>
-                        <button class="btn btn-cyan" onclick="exportarProdutos('preco')"><i class="fa-solid fa-download"></i> Exportar preço e estoque</button>
-                        <button class="btn btn-cyan" onclick="exportarProdutos('dados')"><i class="fa-solid fa-download"></i> Exportar dados do produto</button>
-                        <button class="btn btn-cyan btn-icon" title="Ajuda sobre exportação" onclick="abrirInfo('exportacao')"><i class="fa-solid fa-circle-exclamation"></i></button>
+                        <button class="btn btn-outline" onclick="exportarProdutos('completa')"><i class="fa-solid fa-download"></i> Exportar completa</button>
+                        <button class="btn btn-outline" onclick="exportarProdutos('preco')"><i class="fa-solid fa-download"></i> Exportar preço e estoque</button>
+                        <button class="btn btn-outline" onclick="exportarProdutos('dados')"><i class="fa-solid fa-download"></i> Exportar dados do produto</button>
+                        <button class="btn btn-outline btn-icon" title="Ajuda sobre exportação" onclick="abrirInfo('exportacao')"><i class="fa-solid fa-circle-exclamation"></i></button>
                     </div>
 
                     <div class="cli-card">
@@ -1036,23 +1166,23 @@
     <!-- MODAIS DE CADASTRO E EDIÇÃO DE ENTIDADES -->
     <!-- MODAL NOVO CLIENTE -->
     <div class="modal-bg" id="modalCliente">
-        <div class="modal">
+        <div class="modal modal-form">
             <h3><i class="fa-solid fa-user-plus"></i> Cadastrar Novo Cliente</h3>
-            <div id="formCliente" onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT') salvarCliente(event)">
-                <div class="form-group"><label>Nome Completo: *</label><input type="text" id="cli_nome"></div>
-                <div class="form-group"><label>Apelido (opcional):</label><input type="text" id="cli_apelido"></div>
-                <div class="form-group"><label>CPF: *</label><input type="text" id="cli_cpf" placeholder="000.000.000-00" maxlength="14" oninput="this.value = mascaraCPF(this.value)"></div>
-                <div class="form-group"><label>Telefone / WhatsApp: *</label><input type="text" id="cli_tel" placeholder="(11) 90000-0000" maxlength="15" oninput="this.value = mascaraTelefone(this.value)"></div>
-                <div class="form-group"><label>E-mail: *</label><input type="email" id="cli_email" placeholder="cliente@email.com"></div>
+            <div id="formCliente" class="grade-2" onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT') salvarCliente(event)">
+                <div class="form-group inteira"><label>Nome completo <span class="obrig">*</span></label><input type="text" id="cli_nome" autocomplete="off"></div>
+                <div class="form-group"><label>CPF <span class="obrig">*</span></label><input type="text" id="cli_cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" oninput="this.value = mascaraCPF(this.value)"></div>
+                <div class="form-group"><label>Apelido</label><input type="text" id="cli_apelido" placeholder="Opcional"></div>
+                <div class="form-group"><label>Telefone / WhatsApp <span class="obrig">*</span></label><input type="text" id="cli_tel" placeholder="(11) 90000-0000" maxlength="15" inputmode="tel" oninput="this.value = mascaraTelefone(this.value)"></div>
+                <div class="form-group"><label>E-mail <span class="obrig">*</span></label><input type="email" id="cli_email" placeholder="cliente@email.com"></div>
                 <div class="form-group">
-                    <label style="color:var(--accent-cyan);">CEP:</label>
-                    <input type="text" id="cli_cep" placeholder="00000-000" maxlength="9" oninput="this.value = mascaraCEP(this.value); if (this.value.replace(/\D/g, '').length === 8) buscarCEP(this.value, 'cli_endereco', 'cep_status')">
-                    <small id="cep_status" style="font-size:0.75rem; color:var(--accent-cyan); display:block; margin-top:3px;"></small>
+                    <label>CEP</label>
+                    <input type="text" id="cli_cep" placeholder="00000-000" maxlength="9" inputmode="numeric" oninput="this.value = mascaraCEP(this.value); if (this.value.replace(/\D/g, '').length === 8) buscarCEP(this.value, 'cli_endereco', 'cep_status')">
+                    <small id="cep_status" class="form-ajuda" style="color:var(--accent-cyan);">Digite o CEP para preencher o endereço</small>
                 </div>
-                <div class="form-group"><label>Endereço Completo: *</label><input type="text" id="cli_endereco" placeholder="Rua, Número, Bairro - Cidade/UF"></div>
-                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+                <div class="form-group"><label>Endereço completo <span class="obrig">*</span></label><input type="text" id="cli_endereco" placeholder="Rua, nº, bairro - Cidade/UF"></div>
+                <div class="rodape-modal inteira">
                     <button type="button" class="btn btn-secondary" onclick="fecharModais()">Cancelar</button>
-                    <button type="button" class="btn btn-cyan" onclick="salvarCliente(event)">Salvar Cliente</button>
+                    <button type="button" class="btn btn-cyan" onclick="salvarCliente(event)"><i class="fa-solid fa-check"></i> Salvar cliente</button>
                 </div>
             </div>
         </div>
@@ -1060,18 +1190,18 @@
 
     <!-- MODAL EDITAR CLIENTE -->
     <div class="modal-bg" id="modalEditarCliente">
-        <div class="modal">
+        <div class="modal modal-form">
             <h3><i class="fa-solid fa-user-pen"></i> Alterar Dados do Cliente</h3>
-            <div id="formEditarCliente" onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT') confirmarEdicaoCliente(event)">
+            <div id="formEditarCliente" class="grade-2" onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT') confirmarEdicaoCliente(event)">
                 <input type="hidden" id="edit_cli_id">
-                <div class="form-group"><label>Nome Completo:</label><input type="text" id="edit_cli_nome" required></div>
-                <div class="form-group"><label>Apelido (opcional):</label><input type="text" id="edit_cli_apelido"></div>
-                <div class="form-group"><label>Telefone / WhatsApp:</label><input type="text" id="edit_cli_tel" maxlength="15" oninput="this.value = mascaraTelefone(this.value)"></div>
-                <div class="form-group"><label>E-mail:</label><input type="email" id="edit_cli_email" required></div>
-                <div class="form-group"><label>Endereço Completo:</label><input type="text" id="edit_cli_endereco" required></div>
-                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+                <div class="form-group inteira"><label>Nome completo <span class="obrig">*</span></label><input type="text" id="edit_cli_nome" required></div>
+                <div class="form-group"><label>Apelido</label><input type="text" id="edit_cli_apelido" placeholder="Opcional"></div>
+                <div class="form-group"><label>Telefone / WhatsApp <span class="obrig">*</span></label><input type="text" id="edit_cli_tel" maxlength="15" inputmode="tel" oninput="this.value = mascaraTelefone(this.value)"></div>
+                <div class="form-group inteira"><label>E-mail <span class="obrig">*</span></label><input type="email" id="edit_cli_email" required></div>
+                <div class="form-group inteira"><label>Endereço completo <span class="obrig">*</span></label><input type="text" id="edit_cli_endereco" required></div>
+                <div class="rodape-modal inteira">
                     <button type="button" class="btn btn-secondary" onclick="fecharModais()">Cancelar</button>
-                    <button type="button" class="btn btn-warning" onclick="confirmarEdicaoCliente(event)">Salvar Alterações</button>
+                    <button type="button" class="btn btn-warning" onclick="confirmarEdicaoCliente(event)"><i class="fa-solid fa-check"></i> Salvar alterações</button>
                 </div>
             </div>
         </div>
@@ -1226,27 +1356,18 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #050a12; padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border);">
-                        <div>
-                            <strong style="color: var(--accent-cyan); font-size: 0.8rem;">👁️ Olho Direito (OD):</strong>
-                            <div style="display: flex; gap: 6px; margin-top: 4px;">
-                                <input type="text" id="venda_od_sph" placeholder="SPH (+2.00)" style="font-size:0.75rem; padding: 4px;">
-                                <input type="text" id="venda_od_cyl" placeholder="CYL (-0.50)" style="font-size:0.75rem; padding: 4px;">
-                                <input type="text" id="venda_od_axis" placeholder="Eixo (180°)" style="font-size:0.75rem; padding: 4px;">
-                            </div>
-                        </div>
-                        <div>
-                            <strong style="color: var(--accent-cyan); font-size: 0.8rem;">👁️ Olho Esquerdo (OE):</strong>
-                            <div style="display: flex; gap: 6px; margin-top: 4px;">
-                                <input type="text" id="venda_oe_sph" placeholder="SPH (+1.75)" style="font-size:0.75rem; padding: 4px;">
-                                <input type="text" id="venda_oe_cyl" placeholder="CYL (-0.50)" style="font-size:0.75rem; padding: 4px;">
-                                <input type="text" id="venda_oe_axis" placeholder="Eixo (170°)" style="font-size:0.75rem; padding: 4px;">
-                            </div>
-                        </div>
-                        <div style="grid-column: span 2; display: flex; align-items: center; gap: 10px; margin-top: 4px;">
-                            <label style="font-size:0.78rem; color: var(--text-muted); white-space: nowrap;">Adição (ADD):</label>
-                            <input type="text" id="venda_add" placeholder="+1.50" style="width: 120px; font-size:0.75rem; padding: 4px;">
-                        </div>
+                    <div class="receita-grade">
+                        <span></span><span class="cab"><span class="longo">Esférico</span><span class="curto">Esf</span></span><span class="cab"><span class="longo">Cilíndrico</span><span class="curto">Cil</span></span><span class="cab">Eixo</span><span class="cab"><span class="longo">Adição</span><span class="curto">Add</span></span>
+                        <span class="olho">OD</span>
+                        <input type="text" id="venda_od_sph" placeholder="+0.00" inputmode="decimal" aria-label="OD esférico">
+                        <input type="text" id="venda_od_cyl" placeholder="-0.00" inputmode="decimal" aria-label="OD cilíndrico">
+                        <input type="text" id="venda_od_axis" placeholder="0°" inputmode="numeric" aria-label="OD eixo">
+                        <input type="text" id="venda_add" placeholder="+0.00" inputmode="decimal" aria-label="Adição">
+                        <span class="olho">OE</span>
+                        <input type="text" id="venda_oe_sph" placeholder="+0.00" inputmode="decimal" aria-label="OE esférico">
+                        <input type="text" id="venda_oe_cyl" placeholder="-0.00" inputmode="decimal" aria-label="OE cilíndrico">
+                        <input type="text" id="venda_oe_axis" placeholder="0°" inputmode="numeric" aria-label="OE eixo">
+                        <span style="font-size:0.72rem; color:var(--text-muted); text-align:center;">mesma adição</span>
                     </div>
                 </div>
 
@@ -1329,9 +1450,9 @@
                     </div>
                 </div>
 
-                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:15px;">
+                <div class="rodape-modal">
                     <button type="button" class="btn btn-secondary" onclick="fecharModais()">Cancelar</button>
-                    <button type="submit" class="btn btn-cyan"><i class="fa-solid fa-check-circle"></i> Finalizar Venda & Emitir OS</button>
+                    <button type="submit" class="btn btn-cyan"><i class="fa-solid fa-check-circle"></i> Finalizar venda e emitir OS</button>
                 </div>
             </form>
         </div>
@@ -1464,6 +1585,11 @@
         }
 
         aplicarIcones(document.body);
+        document.querySelectorAll('.modal label, .form-group label').forEach(l => {
+            const t = l.lastChild;
+            if (t && t.nodeType === 3) t.textContent = t.textContent.replace(/:\s*(\*?)\s*$/, ' $1').trimEnd();
+            l.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/:(\s*\*)?\s*$/, '$1'); });
+        });
         new MutationObserver(mutacoes => {
             mutacoes.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) aplicarIcones(n); }));
         }).observe(document.body, { childList: true, subtree: true });
@@ -1782,6 +1908,7 @@
             document.querySelectorAll('aside button').forEach(el => el.classList.remove('active'));
             document.getElementById(`page-${tabId}`).classList.add('active');
             btn.classList.add('active');
+            document.body.classList.remove('menu-aberto');
             if (tabId === 'vendas' || tabId === 'clientes') atualizarDoBanco(false);
         }
 
@@ -1960,7 +2087,7 @@
                 const inativo = c.ativo === false;
                 return `
                 <div class="cli-row">
-                    <div class="cli-row-avatar"><i class="fa-solid fa-camera"></i></div>
+                    <div class="cli-row-avatar">${escHtml(String(c.nome || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase())}</div>
                     <div class="cli-row-info">
                         <h5>${escHtml(c.nome)} ${inativo ? '<span class="badge-inativo">INATIVO</span>' : ''}</h5>
                         <p>${escHtml(c.apelido || c.email || '-')}</p>
@@ -2844,7 +2971,8 @@
                 el.value = '';
                 el.style.borderColor = '';
             });
-            document.getElementById('cep_status').textContent = '';
+            document.getElementById('cep_status').textContent = 'Digite o CEP para preencher o endereço';
+            document.getElementById('cep_status').style.color = 'var(--accent-cyan)';
             delete enderecoCepConsultado['cli_endereco'];
             document.getElementById('modalCliente').classList.add('active'); 
             setTimeout(() => document.getElementById('cli_nome').focus(), 50);
