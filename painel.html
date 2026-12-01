@@ -1569,7 +1569,17 @@
             botao.disabled = false;
 
             if (resultado === 'offline') return;                       // o aviso já foi mostrado
-            if (resultado !== 'ok') { showToast('E-mail ou senha incorretos!', 'danger'); return; }
+            if (resultado !== 'ok') {
+                const e = sbUltimoErro.toLowerCase();
+                const motivo = /not.?confirmed/.test(e) ? 'Este e-mail ainda não foi confirmado. No Supabase, abra Authentication > Users e confirme o usuário (ou crie de novo marcando "Auto Confirm User").'
+                    : /invalid.?(credentials|grant)|invalid login/.test(e) ? 'E-mail ou senha incorretos. Confira se este e-mail existe em Authentication > Users no Supabase.'
+                    : /too.?many|rate|429/.test(e) ? 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.'
+                    : /banned|disabled/.test(e) ? 'Este usuário está bloqueado no Supabase.'
+                    : /api.?key|401|403/.test(e) ? 'A chave do Supabase no painel está errada ou foi trocada.'
+                    : `O Supabase recusou o login (${sbUltimoErro}).`;
+                showToast(motivo, 'danger');
+                return;
+            }
 
             const meta = (sbSessao.user && sbSessao.user.app_metadata) || {};
             const cadastrado = funcionarios.find(u => u.email.toLowerCase() === email.toLowerCase());
@@ -3360,7 +3370,8 @@
             ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoZGVidWJqdHBvY25jZW9yY3R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NjM3MDIsImV4cCI6MjExMDQzOTcwMn0.U3DNcG_uIRwLmQwkqo5XvlVBPtiMz9K66t10gAWCGqM'    // chave "anon public"                   (Project Settings > API)
         };
 
-        let sbSessao = null;                 // { access_token, refresh_token } depois do login
+        let sbSessao = null;
+        let sbUltimoErro = '';              // motivo da última recusa de login (para mostrar na tela)                 // { access_token, refresh_token } depois do login
         let sbUltimoEnviado = new Map();     // codigo_barras -> versão (texto) que está no banco
         let sbTimer = null, sbOcupado = false, sbPendente = false;
 
@@ -3440,7 +3451,12 @@
                 showToast('Banco online indisponível. Verifique sua internet e tente de novo.', 'danger');
                 return 'offline';
             }
-            if (!r.ok) return 'recusado';
+            if (!r.ok) {
+                const corpo = await r.json().catch(() => ({}));
+                sbUltimoErro = String(corpo.error_code || corpo.error || corpo.msg || corpo.error_description || r.status);
+                console.warn('Supabase recusou o login:', r.status, corpo);
+                return 'recusado';
+            }
             sbSessao = await r.json();
             logSQL('-- SUPABASE: conectado como ' + email);
             return 'ok';
